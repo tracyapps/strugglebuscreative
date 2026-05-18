@@ -18,14 +18,14 @@
 # mu-plugins, plugins, and themes directories
 wp-content/*
 #!wp-content/mu-plugins/
-#!wp-content/plugins/
+!wp-content/plugins/
 !wp-content/themes/
 
 # ignore all mu-plugins, plugins, and themes
 # unless explicitly tracked at the end of this file
-#wp-content/mu-plugins/*
-#wp-content/plugins/*
-#wp-content/themes/*
+wp-content/mu-plugins/*
+wp-content/plugins/*
+wp-content/themes/*
 
 # ignore all files starting with . or ~
 .*
@@ -91,5 +91,6 @@ Thumbs.db
 
 
 
-# and of course, track the theme
+# and of course, track the theme and custom plugin
 !wp-content/themes/sbc
+!wp-content/plugins/sbc-client-portal
