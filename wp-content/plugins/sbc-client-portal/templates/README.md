@@ -19,11 +19,14 @@ Frontend partials can also be overridden:
 ```text
 wp-content/themes/your-theme/sbc-client-portal/partials/portal.php
 wp-content/themes/your-theme/sbc-client-portal/partials/hero.php
+wp-content/themes/your-theme/sbc-client-portal/partials/operations.php
 wp-content/themes/your-theme/sbc-client-portal/partials/stats.php
 wp-content/themes/your-theme/sbc-client-portal/partials/stat-card.php
 wp-content/themes/your-theme/sbc-client-portal/partials/clients.php
 wp-content/themes/your-theme/sbc-client-portal/partials/projects.php
 wp-content/themes/your-theme/sbc-client-portal/partials/project-detail.php
+wp-content/themes/your-theme/sbc-client-portal/partials/project-focus.php
+wp-content/themes/your-theme/sbc-client-portal/partials/project-timeline.php
 wp-content/themes/your-theme/sbc-client-portal/partials/deliverables.php
 wp-content/themes/your-theme/sbc-client-portal/partials/business-desk.php
 wp-content/themes/your-theme/sbc-client-portal/partials/message-panel.php

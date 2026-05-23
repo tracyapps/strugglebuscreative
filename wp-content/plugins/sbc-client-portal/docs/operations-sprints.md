@@ -2,6 +2,54 @@
 
 This roadmap keeps the portal useful without turning it into a wall of buttons. Each sprint should leave the dashboard calmer than it found it.
 
+## Current Session Handoff
+
+Status: app-first portal shell and first operations workflows are in progress.
+
+Shipped this session:
+
+```text
+App-first operations route at ?sbcp_view=operations.
+Operations button for portal managers in the portal hero.
+Portal App admin-bar shortcut with Operations and WP Maintenance links.
+wp-admin dashboard reframed as Client Portal Maintenance.
+Portal settings form moved into the Operations surface.
+Client/project access manager moved into the Operations surface.
+Compact project timeline map partial.
+Project current-focus resolver and partial.
+Project overview REST endpoint for focus/timeline data.
+```
+
+Verification done:
+
+```text
+PHP lint passed for touched plugin and partial files.
+Manual route visibility confirmed by user for Operations.
+```
+
+Still needs browser/manual verification next session:
+
+```text
+Operations: save settings, confirm values persist and hero updates.
+Operations: select a client, change access, save, confirm assignments persist.
+Operations: test client with no users/projects and large user/project lists.
+Project detail: confirm timeline map and focus panel render cleanly on desktop/mobile.
+Project cards: confirm focus summary does not crowd card content.
+Admin bar: confirm Portal App, Operations, and WP Maintenance links appear for portal managers only.
+Client role: confirm Operations is hidden from users without sbcp_manage_portal.
+```
+
+Recommended next implementation steps:
+
+```text
+1. Split Operations into internal tabs/sections: Access, Settings, Maintenance.
+2. Add app-native create/edit flows for Client and Project basics.
+3. Add a simple Client Record view with linked projects, users, notes, and next action.
+4. Move starter library/demo seeding into Operations as maintenance cards.
+5. Add app-native notification preferences beyond the WP user profile screen.
+6. Begin timeline event records rather than generated-only timeline data.
+```
+
 ## Sprint 1: Business Desk Foundation
 
 Status: started in `0.1.8`.

@@ -68,12 +68,15 @@ The portal UI is split into overrideable partials:
 ```text
 partials/portal.php
 partials/hero.php
+partials/operations.php
 partials/notice.php
 partials/stats.php
 partials/stat-card.php
 partials/clients.php
 partials/projects.php
 partials/project-detail.php
+partials/project-focus.php
+partials/project-timeline.php
 partials/deliverables.php
 partials/business-desk.php
 partials/message-panel.php
@@ -126,11 +129,14 @@ Common partial variables:
 ```text
 portal.php: options, user, clients, projects, is_team, sections, stats, css_vars, theme_class, dashboard_title, brand_initials
 hero.php: options, user, dashboard_title, brand_initials
+operations.php: options, presets, clients, projects, portal_url, maintenance_url, access_clients, access_projects, client_people, team_people, selected_client, selected_client_id, client_user_ids, team_user_ids, linked_project_ids
 stats.php: stats
 stat-card.php: label, value, caption
 clients.php: clients
 projects.php: projects
 project-detail.php: project, client_id, deliverables, selected_deliverable, feedback
+project-focus.php: project, focus
+project-timeline.php: project, events
 deliverables.php: items, projects
 business-desk.php: clients, projects, invoices, proposals, contracts, time_entries, estimate_blocks, calendar_url
 message-panel.php: context, client_id, project_id, title, description, clients, projects, messages, can_message
@@ -144,12 +150,15 @@ Useful public helpers inside overrides:
 ```php
 SBCP_Client_Portal::render_template_part( $template_name, $args );
 SBCP_Client_Portal::get_template_html( $template_name, $args );
+SBCP_Client_Portal::portal_url( $args );
 SBCP_Client_Portal::get_meta( $post_id, $key, $default );
 SBCP_Client_Portal::get_ids_meta( $post_id, $key );
 SBCP_Client_Portal::pretty_status( $status );
 SBCP_Client_Portal::get_messages( $context, $client_id, $project_id );
 SBCP_Client_Portal::get_project_feedback( $project_id, $deliverable_id );
 SBCP_Client_Portal::get_deliverables_for_projects( $projects );
+SBCP_Client_Portal::get_project_focus( $project, $deliverables );
+SBCP_Client_Portal::get_project_timeline_events( $project_id, $deliverables );
 SBCP_Client_Portal::get_business_records( $post_type, $clients, $projects );
 SBCP_Client_Portal::get_time_entries_for_projects( $projects, $limit );
 SBCP_Client_Portal::can_access_business_record( $record_id, $user_id );
@@ -220,6 +229,23 @@ Feedback composer
 Collated feedback across all deliverables and proof files
 Version and approval history
 ```
+
+The focused project UI is powered by reusable PHP helpers and a matching REST endpoint:
+
+```text
+GET /wp-json/sbc-client-portal/v1/projects/{id}/overview
+```
+
+The response includes:
+
+```text
+id
+title
+focus
+timeline
+```
+
+The endpoint uses the same project access checks as the portal, so future dynamic dashboard blocks can reuse the same source of truth without duplicating permission logic.
 
 Feedback created from the review room is stored as `sbcp_message` with:
 
@@ -642,9 +668,37 @@ Example white-label override:
 
 For most agencies, start by changing variables before rewriting component CSS.
 
-## Built-In Branding Settings
+## App Operations Settings
 
-Go to `Client Portal > Settings` to configure:
+The preferred setup surface is the portal app Operations view:
+
+```text
+{portal page URL}?sbcp_view=operations
+```
+
+Users with `sbcp_manage_portal` see an Operations action in the portal hero. Logged-in portal users also get a `Portal App` admin-bar shortcut; portal managers see Operations and WP Maintenance links below it.
+
+The Operations view currently includes:
+
+```text
+Portal branding/settings.
+Client and project access management.
+Workspace counts.
+Maintenance links back to raw wp-admin tools.
+```
+
+Manual verification checklist after changes:
+
+```text
+Save settings and confirm values persist.
+Save client access and confirm users/projects persist.
+Confirm Operations is hidden from non-manager users.
+Confirm wp-admin maintenance links still work.
+```
+
+## Maintenance Settings
+
+`Client Portal > Maintenance: Settings` remains available as a raw service-bay fallback. The app Operations view should be the day-to-day path for:
 
 ```text
 Brand name

@@ -48,6 +48,8 @@ final class SBCP_Client_Portal {
 		add_action( 'save_post', array( __CLASS__, 'save_meta_boxes' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_assets' ) );
+		add_action( 'admin_bar_menu', array( __CLASS__, 'admin_bar_links' ), 82 );
+		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
 		add_action( 'sbcp_message_created', array( __CLASS__, 'send_message_notification' ), 10, 4 );
 		add_action( 'sbcp_file_uploaded', array( __CLASS__, 'send_file_notification' ), 10, 4 );
 		add_action( 'sbcp_deliverable_sent', array( __CLASS__, 'send_proof_notification' ), 10, 3 );
@@ -99,6 +101,54 @@ final class SBCP_Client_Portal {
 		self::maybe_create_portal_page();
 		update_option( 'sbcp_version', SBCP_VERSION );
 		flush_rewrite_rules();
+	}
+
+	/**
+	 * Register REST endpoints for focused portal UI data.
+	 */
+	public static function register_rest_routes() {
+		register_rest_route(
+			'sbc-client-portal/v1',
+			'/projects/(?P<id>\d+)/overview',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'rest_project_overview' ),
+				'permission_callback' => function ( $request ) {
+					$project_id = absint( $request['id'] ?? 0 );
+					return is_user_logged_in() && $project_id && self::can_access_project( $project_id, get_current_user_id() );
+				},
+				'args'                => array(
+					'id' => array(
+						'description' => __( 'Project ID.', 'sbc-client-portal' ),
+						'type'        => 'integer',
+						'required'    => true,
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * REST response for a project's current focus and compact timeline.
+	 */
+	public static function rest_project_overview( $request ) {
+		$project_id = absint( $request['id'] ?? 0 );
+		$project    = get_post( $project_id );
+
+		if ( ! $project || 'sbcp_project' !== $project->post_type ) {
+			return new WP_Error( 'sbcp_project_not_found', __( 'Project not found.', 'sbc-client-portal' ), array( 'status' => 404 ) );
+		}
+
+		$deliverables = self::get_deliverables_for_projects( array( $project ) );
+
+		return rest_ensure_response(
+			array(
+				'id'       => $project_id,
+				'title'    => get_the_title( $project ),
+				'focus'   => self::get_project_focus( $project, $deliverables ),
+				'timeline' => self::get_project_timeline_events( $project_id, $deliverables ),
+			)
+		);
 	}
 
 	/**
@@ -637,6 +687,48 @@ final class SBCP_Client_Portal {
 	}
 
 	/**
+	 * Add quick links to the portal app from the WordPress admin bar.
+	 *
+	 * @param WP_Admin_Bar $admin_bar Admin bar instance.
+	 */
+	public static function admin_bar_links( $admin_bar ) {
+		if ( ! is_user_logged_in() || ! current_user_can( 'sbcp_view_projects' ) ) {
+			return;
+		}
+
+		$admin_bar->add_node(
+			array(
+				'id'    => 'sbcp-portal-app',
+				'title' => __( 'Portal App', 'sbc-client-portal' ),
+				'href'  => self::portal_url(),
+				'meta'  => array(
+					'class' => 'sbcp-admin-bar-portal',
+				),
+			)
+		);
+
+		if ( current_user_can( 'sbcp_manage_portal' ) ) {
+			$admin_bar->add_node(
+				array(
+					'id'     => 'sbcp-portal-operations',
+					'parent' => 'sbcp-portal-app',
+					'title'  => __( 'Operations', 'sbc-client-portal' ),
+					'href'   => self::portal_url( array( 'sbcp_view' => 'operations' ) ),
+				)
+			);
+
+			$admin_bar->add_node(
+				array(
+					'id'     => 'sbcp-portal-maintenance',
+					'parent' => 'sbcp-portal-app',
+					'title'  => __( 'WP Maintenance', 'sbc-client-portal' ),
+					'href'   => admin_url( 'admin.php?page=sbcp-portal' ),
+				)
+			);
+		}
+	}
+
+	/**
 	 * Portal options.
 	 */
 	public static function defaults() {
@@ -731,8 +823,8 @@ final class SBCP_Client_Portal {
 
 		add_submenu_page(
 			'sbcp-portal',
-			__( 'Access Manager', 'sbc-client-portal' ),
-			__( 'Access Manager', 'sbc-client-portal' ),
+			__( 'Maintenance: Access Manager', 'sbc-client-portal' ),
+			__( 'Maintenance: Access', 'sbc-client-portal' ),
 			'sbcp_assign_access',
 			'sbcp-access-manager',
 			array( __CLASS__, 'render_access_manager_page' )
@@ -740,8 +832,8 @@ final class SBCP_Client_Portal {
 
 		add_submenu_page(
 			'sbcp-portal',
-			__( 'Portal Settings', 'sbc-client-portal' ),
-			__( 'Settings', 'sbc-client-portal' ),
+			__( 'Maintenance: Portal Settings', 'sbc-client-portal' ),
+			__( 'Maintenance: Settings', 'sbc-client-portal' ),
 			'sbcp_manage_portal',
 			'sbcp-settings',
 			array( __CLASS__, 'render_settings_page' )
@@ -749,8 +841,8 @@ final class SBCP_Client_Portal {
 
 		add_submenu_page(
 			'sbcp-portal',
-			__( 'Portal Tools', 'sbc-client-portal' ),
-			__( 'Tools', 'sbc-client-portal' ),
+			__( 'Maintenance: Portal Tools', 'sbc-client-portal' ),
+			__( 'Maintenance: Tools', 'sbc-client-portal' ),
 			'sbcp_manage_portal',
 			'sbcp-tools',
 			array( __CLASS__, 'render_tools_page' )
@@ -807,6 +899,21 @@ final class SBCP_Client_Portal {
 	}
 
 	/**
+	 * Resolve the primary portal app URL.
+	 */
+	public static function portal_url( $args = array() ) {
+		$options = self::get_options();
+		$page_id = absint( $options['portal_page_id'] ?? 0 );
+		$url     = $page_id ? get_permalink( $page_id ) : '';
+
+		if ( ! $url ) {
+			$url = home_url( '/' );
+		}
+
+		return add_query_arg( array_map( 'sanitize_text_field', (array) $args ), $url );
+	}
+
+	/**
 	 * Render admin dashboard.
 	 */
 	public static function render_admin_dashboard() {
@@ -816,10 +923,15 @@ final class SBCP_Client_Portal {
 			'deliverables' => wp_count_posts( 'sbcp_deliverable' ),
 			'messages'     => wp_count_posts( 'sbcp_message' ),
 		);
+		$portal_url = self::portal_url();
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Client Portal Dispatch', 'sbc-client-portal' ); ?></h1>
-			<p><?php esc_html_e( 'Clients, projects, deliverables, team access, and messages live here. The frontend portal is powered by the [sbc_portal] shortcode.', 'sbc-client-portal' ); ?></p>
+			<h1><?php esc_html_e( 'Client Portal Maintenance', 'sbc-client-portal' ); ?></h1>
+			<p><?php esc_html_e( 'The portal app is the primary workspace. These wp-admin screens are the maintenance bay for raw records, recovery, and troubleshooting.', 'sbc-client-portal' ); ?></p>
+			<p>
+				<a class="button button-primary button-hero" href="<?php echo esc_url( $portal_url ); ?>"><?php esc_html_e( 'Open portal app', 'sbc-client-portal' ); ?></a>
+				<a class="button button-hero" href="<?php echo esc_url( self::portal_url( array( 'sbcp_view' => 'operations' ) ) ); ?>"><?php esc_html_e( 'Open operations settings', 'sbc-client-portal' ); ?></a>
+			</p>
 			<div style="display:grid;grid-template-columns:repeat(4,minmax(160px,1fr));gap:12px;max-width:900px;margin:24px 0;">
 				<?php foreach ( $counts as $label => $count ) : ?>
 					<div style="background:#fff;border:1px solid #ccd0d4;padding:18px;">
@@ -828,11 +940,13 @@ final class SBCP_Client_Portal {
 					</div>
 				<?php endforeach; ?>
 			</div>
+			<h2><?php esc_html_e( 'Maintenance shortcuts', 'sbc-client-portal' ); ?></h2>
+			<p><?php esc_html_e( 'Use these when you need low-level access. Day-to-day work should move through the portal app interface.', 'sbc-client-portal' ); ?></p>
 			<p>
-				<a class="button button-primary" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=sbcp_client' ) ); ?>"><?php esc_html_e( 'Add client', 'sbc-client-portal' ); ?></a>
-				<a class="button" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=sbcp_project' ) ); ?>"><?php esc_html_e( 'Add project', 'sbc-client-portal' ); ?></a>
-				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=sbcp-access-manager' ) ); ?>"><?php esc_html_e( 'Manage access', 'sbc-client-portal' ); ?></a>
-				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=sbcp-settings' ) ); ?>"><?php esc_html_e( 'Brand settings', 'sbc-client-portal' ); ?></a>
+				<a class="button" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=sbcp_client' ) ); ?>"><?php esc_html_e( 'Raw add client', 'sbc-client-portal' ); ?></a>
+				<a class="button" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=sbcp_project' ) ); ?>"><?php esc_html_e( 'Raw add project', 'sbc-client-portal' ); ?></a>
+				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=sbcp-access-manager' ) ); ?>"><?php esc_html_e( 'Maintenance access manager', 'sbc-client-portal' ); ?></a>
+				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=sbcp-settings' ) ); ?>"><?php esc_html_e( 'Maintenance settings', 'sbc-client-portal' ); ?></a>
 			</p>
 		</div>
 		<?php
@@ -2003,6 +2117,16 @@ final class SBCP_Client_Portal {
 			return;
 		}
 
+		if ( 'save_portal_settings' === $action ) {
+			self::handle_save_portal_settings();
+			return;
+		}
+
+		if ( 'save_client_access' === $action ) {
+			self::handle_save_client_access();
+			return;
+		}
+
 		if ( 'new_feedback' === $action ) {
 			self::handle_deliverable_feedback();
 			return;
@@ -2502,6 +2626,67 @@ final class SBCP_Client_Portal {
 	}
 
 	/**
+	 * Save portal settings from the application operations view.
+	 */
+	private static function handle_save_portal_settings() {
+		if ( ! current_user_can( 'sbcp_manage_portal' ) ) {
+			return;
+		}
+
+		$raw     = isset( $_POST[ self::OPTION_KEY ] ) && is_array( $_POST[ self::OPTION_KEY ] ) ? wp_unslash( $_POST[ self::OPTION_KEY ] ) : array();
+		$options = self::sanitize_options( $raw );
+
+		update_option( self::OPTION_KEY, $options );
+		self::portal_redirect( 'settings-saved' );
+	}
+
+	/**
+	 * Save client/project access from the application operations view.
+	 */
+	private static function handle_save_client_access() {
+		if ( ! current_user_can( 'sbcp_assign_access' ) ) {
+			return;
+		}
+
+		$client_id = absint( $_POST['client_id'] ?? 0 );
+		$client    = $client_id ? get_post( $client_id ) : null;
+
+		if ( ! $client || 'sbcp_client' !== $client->post_type ) {
+			return;
+		}
+
+		$client_user_ids = self::sanitize_id_list( $_POST['client_user_ids'] ?? array() );
+		$team_user_ids   = self::sanitize_id_list( $_POST['team_user_ids'] ?? array() );
+		$project_ids     = self::sanitize_id_list( $_POST['project_ids'] ?? array() );
+
+		update_post_meta( $client_id, '_sbcp_client_user_ids', $client_user_ids );
+		update_post_meta( $client_id, '_sbcp_team_user_ids', $team_user_ids );
+
+		foreach ( $project_ids as $project_id ) {
+			if ( 'sbcp_project' !== get_post_type( $project_id ) ) {
+				continue;
+			}
+
+			update_post_meta( $project_id, '_sbcp_client_id', $client_id );
+
+			if ( ! empty( $_POST['sync_project_team'] ) ) {
+				update_post_meta( $project_id, '_sbcp_team_user_ids', $team_user_ids );
+			}
+		}
+
+		if ( ! empty( $_POST['unlink_removed_projects'] ) ) {
+			foreach ( self::get_projects_for_client( $client_id ) as $project ) {
+				if ( ! in_array( (int) $project->ID, $project_ids, true ) ) {
+					delete_post_meta( $project->ID, '_sbcp_client_id' );
+				}
+			}
+		}
+
+		do_action( 'sbcp_access_saved', $client_id, $client_user_ids, $team_user_ids, $project_ids );
+		self::portal_redirect( 'access-saved' );
+	}
+
+	/**
 	 * Redirect back to the portal with a status flag.
 	 */
 	private static function portal_redirect( $status ) {
@@ -2616,6 +2801,7 @@ final class SBCP_Client_Portal {
 		$projects = self::get_accessible_projects( $user->ID, $clients );
 		$is_team  = current_user_can( 'sbcp_view_internal' );
 		$sections = apply_filters( 'sbcp_portal_sections', array( 'summary', 'business', 'projects', 'deliverables', 'messages', 'intake' ), $user, $clients, $projects );
+		$portal_view = sanitize_key( $_GET['sbcp_view'] ?? 'dashboard' );
 		$selected_project_id = absint( $_GET['sbcp_project'] ?? 0 );
 		$selected_project    = $selected_project_id && self::can_access_project( $selected_project_id, $user->ID ) ? get_post( $selected_project_id ) : null;
 
@@ -2663,6 +2849,7 @@ final class SBCP_Client_Portal {
 				'theme_class'     => sanitize_html_class( $options['theme_preset'] ),
 				'dashboard_title' => self::dashboard_title( $user ),
 				'brand_initials'  => self::initials( $options['brand_name'] ),
+				'portal_view'     => $portal_view,
 				'selected_project' => $selected_project,
 				'selected_deliverable' => $selected_deliverable,
 			)
@@ -2715,6 +2902,8 @@ final class SBCP_Client_Portal {
 			'contract-signed'     => __( 'Contract signed. The paperwork seatbelt is clicked.', 'sbc-client-portal' ),
 			'time-logged'         => __( 'Time logged. Tiny victory, officially counted.', 'sbc-client-portal' ),
 			'estimate-line-added' => __( 'Estimate block added. The proposal math updated itself.', 'sbc-client-portal' ),
+			'settings-saved'      => __( 'Portal settings saved.', 'sbc-client-portal' ),
+			'access-saved'        => __( 'Client access saved.', 'sbc-client-portal' ),
 		);
 
 		if ( empty( $notices[ $status ] ) ) {
@@ -2759,6 +2948,71 @@ final class SBCP_Client_Portal {
 	}
 
 	/**
+	 * Render the compact project timeline map.
+	 */
+	public static function render_project_timeline( $project, $events = array() ) {
+		if ( empty( $events ) ) {
+			$events = self::get_project_timeline_events( $project->ID );
+		}
+
+		self::render_template_part(
+			'partials/project-timeline.php',
+			array(
+				'project' => $project,
+				'events'  => $events,
+			)
+		);
+	}
+
+	/**
+	 * Render the project current-focus panel.
+	 */
+	public static function render_project_focus( $project, $focus = array() ) {
+		if ( empty( $focus ) ) {
+			$focus = self::get_project_focus( $project );
+		}
+
+		self::render_template_part(
+			'partials/project-focus.php',
+			array(
+				'project' => $project,
+				'focus'  => $focus,
+			)
+		);
+	}
+
+	/**
+	 * Render the app-first operations surface.
+	 */
+	public static function render_operations( $clients, $projects ) {
+		$access_clients   = current_user_can( 'sbcp_assign_access' ) ? self::get_all_clients() : array();
+		$selected_id      = current_user_can( 'sbcp_assign_access' ) ? absint( $_GET['ops_client_id'] ?? ( $access_clients[0]->ID ?? 0 ) ) : 0;
+		$selected_client  = $selected_id ? get_post( $selected_id ) : null;
+		$linked_projects  = $selected_client ? self::get_projects_for_client( $selected_id ) : array();
+
+		self::render_template_part(
+			'partials/operations.php',
+			array(
+				'options'          => self::get_options(),
+				'presets'          => self::presets(),
+				'clients'          => $clients,
+				'projects'         => $projects,
+				'portal_url'       => self::portal_url(),
+				'maintenance_url'  => admin_url( 'admin.php?page=sbcp-portal' ),
+				'access_clients'   => $access_clients,
+				'access_projects'  => current_user_can( 'sbcp_assign_access' ) ? self::get_access_manager_projects() : array(),
+				'client_people'    => current_user_can( 'sbcp_assign_access' ) ? self::get_access_manager_users( array( 'sbcp_client', 'sbcp_observer', 'subscriber' ) ) : array(),
+				'team_people'      => current_user_can( 'sbcp_assign_access' ) ? self::get_access_manager_users( array( 'sbcp_controller', 'sbcp_creative', 'administrator', 'editor' ) ) : array(),
+				'selected_client'  => $selected_client && 'sbcp_client' === $selected_client->post_type ? $selected_client : null,
+				'selected_client_id' => $selected_client && 'sbcp_client' === $selected_client->post_type ? $selected_id : 0,
+				'client_user_ids'  => $selected_client ? self::get_ids_meta( $selected_id, '_sbcp_client_user_ids' ) : array(),
+				'team_user_ids'    => $selected_client ? self::get_ids_meta( $selected_id, '_sbcp_team_user_ids' ) : array(),
+				'linked_project_ids' => wp_list_pluck( $linked_projects, 'ID' ),
+			)
+		);
+	}
+
+	/**
 	 * Render a focused project review/detail screen.
 	 */
 	public static function render_project_detail( $project, $selected_deliverable = null ) {
@@ -2776,6 +3030,8 @@ final class SBCP_Client_Portal {
 				'deliverables'         => $deliverables,
 				'selected_deliverable' => $selected_deliverable,
 				'feedback'             => self::get_project_feedback( $project->ID ),
+				'timeline_events'      => self::get_project_timeline_events( $project->ID, $deliverables ),
+				'focus'                => self::get_project_focus( $project, $deliverables ),
 			)
 		);
 	}
@@ -2933,6 +3189,281 @@ final class SBCP_Client_Portal {
 						'key'     => '_sbcp_project_id',
 						'value'   => $project_ids,
 						'compare' => 'IN',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Build a plain-language focus state for a project.
+	 *
+	 * The data shape is reusable by templates, REST endpoints, and dashboard blocks.
+	 */
+	public static function get_project_focus( $project, $deliverables = array() ) {
+		$project_id   = is_object( $project ) ? (int) $project->ID : (int) $project;
+		$is_internal  = current_user_can( 'sbcp_view_internal' );
+		$project_url  = add_query_arg( 'sbcp_project', $project_id );
+		$status       = self::get_meta( $project_id, '_sbcp_status', 'in-motion' );
+		$project_post = get_post( $project_id );
+		$deliverables = empty( $deliverables ) && $project_post ? self::get_deliverables_for_projects( array( $project_post ) ) : $deliverables;
+		$today        = current_time( 'Y-m-d' );
+
+		foreach ( self::get_project_business_records( $project_id, array( 'sbcp_proposal', 'sbcp_contract' ) ) as $record ) {
+			$record_status = self::get_meta( $record->ID, '_sbcp_status', 'draft' );
+
+			if ( ! in_array( $record_status, array( 'sent', 'overdue' ), true ) ) {
+				continue;
+			}
+
+			if ( 'sbcp_proposal' === $record->post_type ) {
+				return apply_filters(
+					'sbcp_project_focus',
+					array(
+						'state'        => 'proposal',
+						'tone'         => 'action',
+						'title'        => $is_internal ? __( 'Proposal is waiting for a decision', 'sbc-client-portal' ) : __( 'Ready to review', 'sbc-client-portal' ),
+						'body'         => $is_internal ? __( 'The proposal has been sent and is waiting on the client.', 'sbc-client-portal' ) : __( 'Please review the proposal and accept it when you are ready.', 'sbc-client-portal' ),
+						'action_label' => $is_internal ? __( 'Open proposal', 'sbc-client-portal' ) : __( 'Review proposal', 'sbc-client-portal' ),
+						'action_url'   => $project_url . '#sbcp-business-record-' . (int) $record->ID,
+						'meta'         => self::focus_due_label( self::get_meta( $record->ID, '_sbcp_due_date', '' ) ),
+					),
+					$project_id,
+					$deliverables
+				);
+			}
+
+			return apply_filters(
+				'sbcp_project_focus',
+				array(
+					'state'        => 'contract',
+					'tone'         => 'action',
+					'title'        => $is_internal ? __( 'Contract is waiting for signature', 'sbc-client-portal' ) : __( 'Ready to sign', 'sbc-client-portal' ),
+					'body'         => $is_internal ? __( 'The contract has been sent and is waiting on the client.', 'sbc-client-portal' ) : __( 'Please review and sign the contract so we can keep moving.', 'sbc-client-portal' ),
+					'action_label' => $is_internal ? __( 'Open contract', 'sbc-client-portal' ) : __( 'Review contract', 'sbc-client-portal' ),
+					'action_url'   => $project_url . '#sbcp-business-record-' . (int) $record->ID,
+					'meta'         => self::focus_due_label( self::get_meta( $record->ID, '_sbcp_due_date', '' ) ),
+				),
+				$project_id,
+				$deliverables
+			);
+		}
+
+		foreach ( $deliverables as $deliverable ) {
+			$deliverable_status = self::get_meta( $deliverable->ID, '_sbcp_status', 'drafting' );
+			$approval_status    = self::get_meta( $deliverable->ID, '_sbcp_approval_status', 'pending' );
+
+			if ( current_user_can( 'sbcp_approve_deliverables' ) && 'ready-review' === $deliverable_status && 'approved' !== $approval_status ) {
+				return apply_filters(
+					'sbcp_project_focus',
+					array(
+						'state'        => 'proof-review',
+						'tone'         => 'action',
+						'title'        => $is_internal ? __( 'Proof is waiting for review', 'sbc-client-portal' ) : __( 'Your proof is ready', 'sbc-client-portal' ),
+						'body'         => $is_internal ? __( 'The client-facing proof is live and waiting for an approval or revision request.', 'sbc-client-portal' ) : __( 'Please review the proof and choose approve or request changes.', 'sbc-client-portal' ),
+						'action_label' => __( 'Review proof', 'sbc-client-portal' ),
+						'action_url'   => add_query_arg( array( 'sbcp_project' => $project_id, 'sbcp_deliverable' => $deliverable->ID ) ),
+						'meta'         => self::focus_due_label( self::get_meta( $deliverable->ID, '_sbcp_due_date', '' ) ),
+					),
+					$project_id,
+					$deliverables
+				);
+			}
+		}
+
+		if ( $is_internal ) {
+			foreach ( $deliverables as $deliverable ) {
+				$due = self::get_meta( $deliverable->ID, '_sbcp_due_date', '' );
+
+				if ( $due && $due < $today && ! in_array( self::get_meta( $deliverable->ID, '_sbcp_status', 'drafting' ), array( 'approved', 'delivered' ), true ) ) {
+					return apply_filters(
+						'sbcp_project_focus',
+						array(
+							'state'        => 'late-deliverable',
+							'tone'         => 'urgent',
+							'title'        => __( 'A deliverable is overdue', 'sbc-client-portal' ),
+							'body'         => sprintf( __( '%s needs attention before the schedule drifts further.', 'sbc-client-portal' ), get_the_title( $deliverable ) ),
+							'action_label' => __( 'Open deliverable', 'sbc-client-portal' ),
+							'action_url'   => add_query_arg( array( 'sbcp_project' => $project_id, 'sbcp_deliverable' => $deliverable->ID ) ),
+							'meta'         => self::focus_due_label( $due ),
+						),
+						$project_id,
+						$deliverables
+					);
+				}
+			}
+		}
+
+		$focus = array(
+			'state'        => 'steady',
+			'tone'         => 'neutral',
+			'title'        => __( 'We are working on this', 'sbc-client-portal' ),
+			'body'         => __( 'No action is needed from you right now. The project room will update when the next step is ready.', 'sbc-client-portal' ),
+			'action_label' => __( 'View project room', 'sbc-client-portal' ),
+			'action_url'   => $project_url,
+			'meta'         => self::focus_due_label( self::get_meta( $project_id, '_sbcp_due_date', '' ) ),
+		);
+
+		if ( 'waiting' === $status ) {
+			$focus['state'] = 'waiting';
+			$focus['tone']  = 'waiting';
+			$focus['title'] = $is_internal ? __( 'Waiting on the next input', 'sbc-client-portal' ) : __( 'We are waiting on one thing', 'sbc-client-portal' );
+			$focus['body']  = $is_internal ? __( 'Check the project messages or timeline to see what needs to move next.', 'sbc-client-portal' ) : __( 'The project is paused until the next needed item comes in.', 'sbc-client-portal' );
+		}
+
+		return apply_filters( 'sbcp_project_focus', $focus, $project_id, $deliverables );
+	}
+
+	/**
+	 * Build compact project timeline events from existing portal records.
+	 */
+	public static function get_project_timeline_events( $project_id, $deliverables = array() ) {
+		$project_id   = (int) $project_id;
+		$project      = get_post( $project_id );
+		$events       = array();
+		$deliverables = empty( $deliverables ) && $project ? self::get_deliverables_for_projects( array( $project ) ) : $deliverables;
+
+		if ( $project ) {
+			$events[] = self::project_timeline_event( 'project-start', $project_id, get_the_date( 'Y-m-d', $project ), __( 'Project opened', 'sbc-client-portal' ), 'complete', $project_id, 'project' );
+
+			$due = self::get_meta( $project_id, '_sbcp_due_date', '' );
+			if ( $due ) {
+				$events[] = self::project_timeline_event( 'project-due', $project_id, $due, __( 'Project due', 'sbc-client-portal' ), self::timeline_date_status( $due, self::get_meta( $project_id, '_sbcp_status', 'in-motion' ) ), $project_id, 'project' );
+			}
+		}
+
+		foreach ( $deliverables as $deliverable ) {
+			$due = self::get_meta( $deliverable->ID, '_sbcp_due_date', '' );
+			if ( $due ) {
+				$events[] = self::project_timeline_event( 'deliverable-due', $deliverable->ID, $due, get_the_title( $deliverable ), self::timeline_date_status( $due, self::get_meta( $deliverable->ID, '_sbcp_status', 'drafting' ) ), $deliverable->ID, 'deliverable' );
+			}
+
+			foreach ( self::get_approval_history( $deliverable->ID ) as $index => $entry ) {
+				if ( empty( $entry['created_at'] ) ) {
+					continue;
+				}
+
+				$events[] = self::project_timeline_event( 'approval', $deliverable->ID . '-' . $index, gmdate( 'Y-m-d', strtotime( $entry['created_at'] ) ), sprintf( __( '%s: %s', 'sbc-client-portal' ), get_the_title( $deliverable ), self::pretty_status( $entry['decision'] ?? '' ) ), 'complete', $deliverable->ID, 'deliverable' );
+			}
+		}
+
+		foreach ( self::get_project_business_records( $project_id, array( 'sbcp_proposal', 'sbcp_contract', 'sbcp_invoice' ) ) as $record ) {
+			$due = self::get_meta( $record->ID, '_sbcp_due_date', '' );
+			if ( $due ) {
+				$events[] = self::project_timeline_event( $record->post_type . '-due', $record->ID, $due, get_the_title( $record ), self::timeline_date_status( $due, self::get_meta( $record->ID, '_sbcp_status', 'draft' ) ), $record->ID, $record->post_type );
+			}
+
+			$signed_at = self::get_meta( $record->ID, '_sbcp_signed_at', '' );
+			if ( $signed_at ) {
+				$events[] = self::project_timeline_event( $record->post_type . '-signed', $record->ID, gmdate( 'Y-m-d', strtotime( $signed_at ) ), sprintf( __( '%s signed', 'sbc-client-portal' ), get_the_title( $record ) ), 'complete', $record->ID, $record->post_type );
+			}
+		}
+
+		foreach ( self::get_project_calendar_events( $project_id ) as $event ) {
+			$date = self::get_meta( $event->ID, '_sbcp_event_date', '' );
+			if ( ! $date ) {
+				continue;
+			}
+
+			$events[] = self::project_timeline_event( 'calendar-event', $event->ID, $date, get_the_title( $event ), self::timeline_date_status( $date, self::get_meta( $event->ID, '_sbcp_status', 'scheduled' ) ), $event->ID, 'calendar' );
+		}
+
+		usort(
+			$events,
+			function ( $a, $b ) {
+				return strcmp( $a['date'], $b['date'] );
+			}
+		);
+
+		return apply_filters( 'sbcp_project_timeline_events', $events, $project_id, $deliverables );
+	}
+
+	/**
+	 * Format a short due-date label for focus panels.
+	 */
+	private static function focus_due_label( $date ) {
+		if ( ! $date ) {
+			return '';
+		}
+
+		$timestamp = strtotime( $date );
+		if ( ! $timestamp ) {
+			return '';
+		}
+
+		$prefix = $date < current_time( 'Y-m-d' ) ? __( 'Was due', 'sbc-client-portal' ) : __( 'Due', 'sbc-client-portal' );
+		return sprintf( '%s %s', $prefix, date_i18n( get_option( 'date_format' ), $timestamp ) );
+	}
+
+	/**
+	 * Return a normalized timeline event array.
+	 */
+	private static function project_timeline_event( $type, $id, $date, $label, $status, $source_id = 0, $source_type = '' ) {
+		return array(
+			'type'        => sanitize_key( $type ),
+			'id'          => sanitize_key( (string) $id ),
+			'date'        => sanitize_text_field( $date ),
+			'label'       => sanitize_text_field( $label ),
+			'status'      => sanitize_key( $status ),
+			'source_id'   => (int) $source_id,
+			'source_type' => sanitize_key( $source_type ),
+		);
+	}
+
+	/**
+	 * Resolve a date status for compact timeline display.
+	 */
+	private static function timeline_date_status( $date, $record_status = '' ) {
+		if ( in_array( $record_status, array( 'complete', 'paid', 'approved', 'delivered', 'accepted', 'signed' ), true ) ) {
+			return 'complete';
+		}
+
+		if ( $date && $date < current_time( 'Y-m-d' ) ) {
+			return 'late';
+		}
+
+		return 'upcoming';
+	}
+
+	/**
+	 * Business records attached to one project.
+	 */
+	private static function get_project_business_records( $project_id, $post_types ) {
+		return get_posts(
+			array(
+				'post_type'      => $post_types,
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'meta_query'     => array(
+					array(
+						'key'     => '_sbcp_project_id',
+						'value'   => (int) $project_id,
+						'compare' => '=',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Manual calendar events attached to one project.
+	 */
+	private static function get_project_calendar_events( $project_id ) {
+		return get_posts(
+			array(
+				'post_type'      => 'sbcp_calendar_event',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'orderby'        => 'meta_value',
+				'order'          => 'ASC',
+				'meta_key'       => '_sbcp_event_date',
+				'meta_query'     => array(
+					array(
+						'key'     => '_sbcp_project_id',
+						'value'   => (int) $project_id,
+						'compare' => '=',
 					),
 				),
 			)

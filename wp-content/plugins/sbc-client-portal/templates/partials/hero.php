@@ -33,5 +33,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php if ( ! empty( $options['billing_url'] ) ) : ?>
 			<a class="sbcp-button sbcp-button--light" href="<?php echo esc_url( $options['billing_url'] ); ?>"><?php esc_html_e( 'Billing', 'sbc-client-portal' ); ?></a>
 		<?php endif; ?>
+		<?php if ( current_user_can( 'sbcp_manage_portal' ) ) : ?>
+			<a class="sbcp-button sbcp-button--light" href="<?php echo esc_url( SBCP_Client_Portal::portal_url( array( 'sbcp_view' => 'operations' ) ) ); ?>"><?php esc_html_e( 'Operations', 'sbc-client-portal' ); ?></a>
+		<?php endif; ?>
 	</div>
 </header>

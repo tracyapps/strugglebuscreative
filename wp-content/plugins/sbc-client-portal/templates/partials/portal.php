@@ -25,6 +25,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	SBCP_Client_Portal::render_portal_notice();
 
+	if ( 'operations' === ( $portal_view ?? '' ) && current_user_can( 'sbcp_manage_portal' ) ) {
+		SBCP_Client_Portal::render_operations( $clients, $projects );
+		echo '</div>';
+		return;
+	}
+
 	if ( ! empty( $selected_project ) ) {
 		SBCP_Client_Portal::render_project_detail( $selected_project, $selected_deliverable ?? null );
 		echo '</div>';

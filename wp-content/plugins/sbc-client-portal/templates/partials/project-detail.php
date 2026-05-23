@@ -22,6 +22,11 @@ $is_internal = current_user_can( 'sbcp_view_internal' );
 		<p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $project->post_content ), 36 ) ); ?></p>
 	</header>
 
+	<?php
+	SBCP_Client_Portal::render_project_timeline( $project, $timeline_events ?? array() );
+	SBCP_Client_Portal::render_project_focus( $project, $focus ?? array() );
+	?>
+
 	<div class="sbcp-review-layout">
 		<aside class="sbcp-review-nav">
 			<section class="sbcp-panel">
@@ -225,7 +230,7 @@ $is_internal = current_user_can( 'sbcp_view_internal' );
 					</form>
 				</section>
 
-				<section class="sbcp-panel">
+				<section class="sbcp-panel" id="sbcp-project-history">
 					<p class="sbcp-kicker"><?php esc_html_e( 'History', 'sbc-client-portal' ); ?></p>
 					<h3><?php esc_html_e( 'Versions and decisions', 'sbc-client-portal' ); ?></h3>
 					<?php if ( empty( $upload_log ) && empty( $history ) ) : ?>

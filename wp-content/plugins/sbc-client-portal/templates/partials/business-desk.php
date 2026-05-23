@@ -106,7 +106,7 @@ foreach ( (array) $contracts as $contract ) {
 						$status = SBCP_Client_Portal::get_meta( $record->ID, '_sbcp_status', 'draft' );
 						$amount = SBCP_Client_Portal::get_meta( $record->ID, '_sbcp_amount', '' );
 						?>
-						<li>
+						<li id="sbcp-business-record-<?php echo esc_attr( (string) $record->ID ); ?>">
 							<strong><?php echo esc_html( $item['type'] . ': ' . get_the_title( $record ) ); ?></strong>
 							<span><?php echo esc_html( SBCP_Client_Portal::pretty_status( $status ) ); ?><?php echo $amount ? ' / ' . esc_html( SBCP_Client_Portal::format_money( $amount ) ) : ''; ?></span>
 						</li>
@@ -129,7 +129,7 @@ foreach ( (array) $contracts as $contract ) {
 						$due         = SBCP_Client_Portal::get_meta( $invoice->ID, '_sbcp_due_date', '' );
 						$payment_url = SBCP_Client_Portal::get_meta( $invoice->ID, '_sbcp_payment_url', '' );
 						?>
-						<li>
+						<li id="sbcp-business-record-<?php echo esc_attr( (string) $invoice->ID ); ?>">
 							<strong><?php echo esc_html( get_the_title( $invoice ) ); ?></strong>
 							<span><?php echo esc_html( SBCP_Client_Portal::pretty_status( $status ) ); ?><?php echo $amount ? ' / ' . esc_html( SBCP_Client_Portal::format_money( $amount ) ) : ''; ?><?php echo $due ? ' / ' . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $due ) ) ) : ''; ?></span>
 							<?php if ( $payment_url && ! in_array( $status, array( 'paid', 'void' ), true ) ) : ?>
@@ -154,7 +154,7 @@ foreach ( (array) $contracts as $contract ) {
 					$status = SBCP_Client_Portal::get_meta( $proposal->ID, '_sbcp_status', 'draft' );
 					$lines  = SBCP_Client_Portal::get_proposal_estimate_lines( $proposal->ID );
 					?>
-					<article class="sbcp-business-doc">
+					<article class="sbcp-business-doc" id="sbcp-business-record-<?php echo esc_attr( (string) $proposal->ID ); ?>">
 						<header>
 							<strong><?php echo esc_html( get_the_title( $proposal ) ); ?></strong>
 							<span><?php echo esc_html( SBCP_Client_Portal::pretty_status( $status ) ); ?></span>
@@ -206,7 +206,7 @@ foreach ( (array) $contracts as $contract ) {
 			<?php else : ?>
 				<?php foreach ( array_slice( $contracts, 0, 3 ) as $contract ) : ?>
 					<?php $status = SBCP_Client_Portal::get_meta( $contract->ID, '_sbcp_status', 'draft' ); ?>
-					<article class="sbcp-business-doc">
+					<article class="sbcp-business-doc" id="sbcp-business-record-<?php echo esc_attr( (string) $contract->ID ); ?>">
 						<header>
 							<strong><?php echo esc_html( get_the_title( $contract ) ); ?></strong>
 							<span><?php echo esc_html( SBCP_Client_Portal::pretty_status( $status ) ); ?></span>

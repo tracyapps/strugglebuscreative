@@ -26,11 +26,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php
 				$client_id = (int) SBCP_Client_Portal::get_meta( $project->ID, '_sbcp_client_id', 0 );
 				$due       = SBCP_Client_Portal::get_meta( $project->ID, '_sbcp_due_date', '' );
+				$focus     = SBCP_Client_Portal::get_project_focus( $project );
 				?>
 				<article class="sbcp-project">
 					<div class="sbcp-chip"><?php echo esc_html( SBCP_Client_Portal::pretty_status( SBCP_Client_Portal::get_meta( $project->ID, '_sbcp_status', 'in-motion' ) ) ); ?></div>
 					<h3><?php echo esc_html( get_the_title( $project ) ); ?></h3>
 					<p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $project->post_content ), 22 ) ); ?></p>
+					<div class="sbcp-project-focus">
+						<strong><?php echo esc_html( $focus['title'] ?? __( 'Current focus', 'sbc-client-portal' ) ); ?></strong>
+						<span><?php echo esc_html( $focus['meta'] ?? '' ); ?></span>
+					</div>
 					<footer>
 						<span><?php echo $client_id ? esc_html( get_the_title( $client_id ) ) : esc_html__( 'No client linked', 'sbc-client-portal' ); ?></span>
 						<?php if ( $due ) : ?>
