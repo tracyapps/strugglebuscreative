@@ -167,7 +167,9 @@
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
+  --space-7: 28px;
   --space-8: 32px;
+  --space-9: 36px;
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
@@ -3697,23 +3699,35 @@ a[href^="mailto:"] {
   }
   .nav__right .btn {
     font-size: 14px;
-    padding: 9px 12px;
+    padding: 10px;
+    white-space: nowrap;
   }
   .brand {
     gap: 6px;
   }
   .nav .brand__name {
-    font-size: 16px;
+    font-size: 15px;
+    white-space: nowrap;
   }
   .nav .brand__name small {
-    letter-spacing: 0.1em;
+    font-size: 8px;
+    letter-spacing: 0.06em;
   }
   .nav .brand__mark {
     width: 32px;
   }
   .hero__board {
-    gap: 7px;
-    padding-left: 10px;
+    gap: 6px;
+    padding-left: 8px;
+  }
+  .hero__board-row {
+    gap: 8px;
+  }
+  .board-controls__swatches {
+    gap: 6px;
+  }
+  .board-controls {
+    gap: 8px;
   }
   .hero__board .dot {
     flex-shrink: 0;
@@ -3740,7 +3754,7 @@ a[href^="mailto:"] {
     padding-top: 24px;
   }
 }
-@media (max-width: 372px) {
+@media (max-width: 381px) {
   .nav .brand__name {
     position: absolute;
     width: 1px;
@@ -3795,5 +3809,28 @@ html[data-motion=off] * {
   .hero {
     padding-top: clamp(44px, 5vw, 76px);
   }
+}
+@media (max-width: 375px) {
+  .hero__board .dot {
+    display: none;
+  }
+  .hero__board {
+    padding: 0;
+  }
+  .hero__board .pill {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+}
+.audits .care-card {
+  padding: clamp(20px, 2vw, 28px);
+}
+
+.audits {
+  padding-block: clamp(48px, 6vw, 84px);
+}
+
+.audits .care-card .eyebrow {
+  font-size: 12px;
 }
 /*# sourceMappingURL=style.css.map */

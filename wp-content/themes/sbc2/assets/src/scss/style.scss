@@ -102,12 +102,15 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
 	.nav { gap: 6px; }
 	.nav__right { gap: 6px; }
-	.nav__right .btn { font-size: 14px; padding: 9px 12px; }
+	.nav__right .btn { font-size: 14px; padding: 10px; white-space: nowrap; }
 	.brand { gap: 6px; }
-	.nav .brand__name { font-size: 16px; }
-	.nav .brand__name small { letter-spacing: .1em; }
+	.nav .brand__name { font-size: 15px; white-space: nowrap; }
+	.nav .brand__name small { font-size: 8px; letter-spacing: .06em; }
 	.nav .brand__mark { width: 32px; }
-	.hero__board { gap: 7px; padding-left: 10px; }
+	.hero__board { gap: 6px; padding-left: 8px; }
+	.hero__board-row { gap: 8px; }
+	.board-controls__swatches { gap: 6px; }
+	.board-controls { gap: 8px; }
 	.hero__board .dot { flex-shrink: 0; }
 	.hero__title { font-size: clamp(36px, 12vw, 62px); }
 	.display-lg, .display-xl, .flagship h2, .svc-line__title, .stop { overflow-wrap: anywhere; }
@@ -117,7 +120,7 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 	.btn--lg { padding-inline: 18px; }
 	.hero { padding-top: 24px; }
 }
-@media (max-width: 372px) {
+@media (max-width: 381px) {
 	.nav .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-width: 640px) {
@@ -138,3 +141,12 @@ html[data-motion="off"] * { animation-play-state: paused !important; transition:
 @media (min-width: 641px) {
 	.hero { padding-top: clamp(44px, 5vw, 76px); }
 }
+
+@media (max-width: 375px) {
+	.hero__board .dot { display: none; }
+	.hero__board { padding: 0; }
+	.hero__board .pill { padding-inline: 8px; font-size: 11px; }
+}
+.audits .care-card { padding: clamp(20px, 2vw, 28px); }
+.audits { padding-block: clamp(48px, 6vw, 84px); }
+.audits .care-card .eyebrow { font-size: 12px; }
