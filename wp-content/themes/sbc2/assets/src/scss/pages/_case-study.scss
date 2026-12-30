@@ -1,0 +1,119 @@
+// ============================================================
+// Struggle Bus Creative — Case Study detail signature sections
+// Ported verbatim from pages.css. Markup target: single-case_study.php.
+// .cs-meta / .cs-phases / .cs-results all map to ACF field groups
+// on the case_study CPT (per the locked-in decision: case_study is
+// a real CPT, everything else is ACF repeaters on Pages). .cs-body
+// renders ACF flexible-content layouts (.cs-block / .cs-pull /
+// .cs-figure) so editors can compose the case-study narrative in
+// wp-admin without touching markup.
+// ============================================================
+
+.cs-hero h1 { max-width: 22ch; }
+.cs-hero__client { display: inline-flex; align-items: center; gap: 12px; margin-bottom: var(--space-5); }
+.cs-hero__client .avatar {
+	width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+	background: var(--sbc-teal); color: var(--sbc-paper); font-family: var(--font-display); font-size: 18px; flex: none;
+}
+.cs-hero__client b { font-size: 16px; }
+.cs-hero__client span { font-size: 13px; color: var(--color-text-muted); display: block; }
+
+.cs-cover { margin-top: var(--space-10); }
+.cs-cover image-slot { width: 100%; aspect-ratio: 16 / 8; display: block; border-radius: var(--radius-xl); }
+// Real theme markup — get_the_post_thumbnail( 'sbc2-case-cover' )
+// (DEV-README.md, Task #9) in place of the hand-off's <image-slot> above.
+.cs-cover img { width: 100%; aspect-ratio: 16 / 8; display: block; border-radius: var(--radius-xl); object-fit: cover; }
+// Fallback for a case study with no Featured Image set yet — same
+// pattern as .work-card__media--placeholder (pages/_work.scss).
+.cs-cover--placeholder {
+	aspect-ratio: 16 / 8; display: grid; place-items: center;
+	color: var(--color-text-muted); background: var(--color-surface-sunken); border-radius: var(--radius-xl);
+}
+.cs-cover--placeholder svg { width: 48px; height: 48px; }
+
+.cs-meta {
+	display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6) var(--space-8);
+	padding: var(--space-8) 0; border-block: 1px solid var(--color-border); margin: var(--space-10) 0;
+}
+@media (max-width: 720px) { .cs-meta { grid-template-columns: repeat(2, 1fr); } }
+.cs-meta dt {
+	font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+	color: var(--color-text-subtle); margin-bottom: 8px;
+}
+.cs-meta dd { margin: 0; font-size: 15.5px; }
+.cs-meta dd .chip {
+	display: inline-block; font-size: 13px; padding: 3px 9px; border-radius: var(--radius-pill);
+	background: var(--color-surface-sunken); margin: 0 4px 4px 0;
+}
+
+.cs-body { display: grid; grid-template-columns: minmax(0, 760px); justify-content: center; }
+.cs-block { margin-bottom: clamp(40px, 6vw, 72px); }
+.cs-block .eyebrow { }
+.cs-block h2 {
+	font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3.4vw, 40px);
+	line-height: 1.06; margin: 0 0 var(--space-5);
+}
+.cs-block p { font-size: 18px; line-height: 1.65; color: var(--color-text); margin: 0 0 var(--space-5); max-width: 65ch; }
+.cs-block p.muted { color: var(--color-text-muted); }
+.cs-pull {
+	font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.2;
+	border-left: 4px solid var(--route-accent); padding-left: var(--space-6); margin: var(--space-10) 0; color: var(--color-text);
+}
+.cs-figure { margin: var(--space-10) 0; }
+.cs-figure image-slot { width: 100%; aspect-ratio: 16 / 10; display: block; border-radius: var(--radius-lg); }
+// Real theme markup — ACF "figure" flexible-content layout renders an
+// <img> (template-parts/case-study/body.php), not the hand-off's
+// <image-slot> placeholder above.
+.cs-figure img { width: 100%; aspect-ratio: 16 / 10; display: block; border-radius: var(--radius-lg); object-fit: cover; }
+.cs-figure figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-subtle); margin-top: 10px; text-align: center; }
+// Fallback for a figure slot with no image uploaded yet — same pattern
+// as .work-card__media--placeholder (pages/_work.scss).
+.cs-figure__placeholder {
+	width: 100%; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); display: grid; place-items: center;
+	color: var(--color-text-muted); background: var(--color-surface-sunken);
+}
+.cs-figure__placeholder svg { width: 40px; height: 40px; }
+.cs-figure--pair .cs-figure__placeholder { aspect-ratio: 4 / 5; }
+.cs-figure--pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+.cs-figure--pair image-slot { aspect-ratio: 4 / 5; }
+.cs-figure--pair img { aspect-ratio: 4 / 5; }
+@media (max-width: 620px) { .cs-figure--pair { grid-template-columns: 1fr; } }
+
+// phases — route-stop styled stepper
+.cs-phases { display: grid; gap: 0; }
+.cs-phase { display: grid; grid-template-columns: auto 1fr; gap: var(--space-5); padding-bottom: var(--space-8); position: relative; }
+.cs-phase__rail { display: flex; flex-direction: column; align-items: center; }
+.cs-phase__dot {
+	width: 18px; height: 18px; border-radius: 50%; background: var(--route-accent); border: 3px solid var(--color-surface);
+	box-shadow: 0 0 0 1px var(--color-border-strong); flex: none; margin-top: 4px;
+}
+.cs-phase__ln { width: 2px; flex: 1; background: var(--color-border-strong); margin-top: 6px; }
+.cs-phase:last-child .cs-phase__ln { display: none; }
+.cs-phase__step {
+	font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+	color: var(--route-accent); font-weight: 600;
+}
+.cs-phase h4 { font-size: 20px; margin: 4px 0 6px; }
+.cs-phase p { margin: 0; color: var(--color-text-muted); font-size: 15.5px; line-height: 1.55; max-width: 56ch; }
+
+// results
+.cs-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+@media (max-width: 760px) { .cs-results { grid-template-columns: 1fr; } }
+.cs-result {
+	border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-7);
+	background: var(--color-surface);
+}
+.cs-result b { font-family: var(--font-display); font-size: clamp(38px, 5vw, 56px); line-height: 1; display: block; color: var(--color-accent); }
+.cs-result span { display: block; margin-top: var(--space-3); font-size: 15px; color: var(--color-text-muted); }
+
+// next case
+.cs-next {
+	display: flex; align-items: center; justify-content: space-between; gap: var(--space-6);
+	border-top: 1px solid var(--color-border); padding-top: var(--space-8); margin-top: var(--space-12);
+}
+.cs-next a {
+	display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: clamp(20px, 2.6vw, 30px);
+	color: var(--color-text); text-decoration: none;
+}
+.cs-next a:hover { color: var(--color-link); }
+.cs-next svg { width: 26px; height: 26px; }

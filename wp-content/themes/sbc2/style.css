@@ -1,0 +1,26 @@
+/*
+Theme Name: Struggle Bus Creative — sbc2
+Theme URI: https://strugglebuscreative.com
+Author: Struggle Bus Creative
+Author URI: https://strugglebuscreative.com
+Description: Custom classic (non-block) WordPress theme for the Struggle Bus Creative marketing site. Built from the design_handoff_wordpress_theme hand-off — see DEV-README.md in this theme folder for the full build log, decisions, and deviations from that hand-off.
+Version: 0.2.0
+Requires at least: 6.4
+Requires PHP: 7.4
+Text Domain: sbc2
+License: Proprietary — All Rights Reserved
+*/
+
+/*
+ * This file is the WordPress theme-identity header ONLY, per the design
+ * hand-off's explicit instruction ("style.css ← WP theme header comment
+ * only; @import or enqueue real CSS" — design_handoff_wordpress_theme/README.md).
+ *
+ * The actual compiled stylesheet lives at assets/dist/css/style.css
+ * (compiled from assets/src/scss/style.scss by gulpfile.js) and is
+ * enqueued directly in functions.php via wp_enqueue_style() — it is
+ * NOT @import'ed from here, to avoid a double-load.
+ *
+ * Do not add rules below this line. If you need to add CSS, add a
+ * partial under assets/src/scss/ and rebuild (npm run build / npm run dev).
+ */

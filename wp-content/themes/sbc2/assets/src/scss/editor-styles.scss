@@ -1,0 +1,42 @@
+// ============================================================
+// Struggle Bus Creative — sbc2 theme
+// Block editor (Gutenberg) stylesheet entry point.
+//
+// Compiled by gulpfile.js → assets/dist/css/editor-style.css
+// (filename + path are a hard dependency of the existing gulpfile —
+// do not rename or relocate this file without updating
+// editorStylesTask). Enqueued in functions.php via
+// add_editor_style( 'assets/dist/css/editor-style.css' ) so authors
+// see on-brand typography/colour while writing content — this is a
+// classic theme, so this only affects the post/page content editor,
+// not a full site editor.
+//
+// Intentionally a SUBSET of style.scss: tokens + base type/colour
+// rules so editor text looks correct, plus the small set of
+// components an editor is likely to use directly inside post
+// content (buttons, cta-band, accordion/FAQ via shortcode or block,
+// display-type classes for pasted-in pattern content). Page-specific
+// signature sections (pages/*) are deliberately NOT included here —
+// those are template-driven, never authored freeform in the editor.
+// ============================================================
+
+@use "settings/colors";
+// Aliased — see style.scss for why: settings/_typography.scss and
+// base/_typography.scss share a filename, and Sass's default @use
+// namespace comes from the filename alone, so both would collide on the
+// same "typography" namespace without these aliases.
+@use "settings/typography" as settings-typography;
+@use "settings/spacing";
+@use "settings/motion";
+
+@use "tools/mixins";
+
+@use "base/reset";
+@use "base/typography" as base-typography;
+@use "base/utilities";
+
+@use "components/display-type";
+@use "components/buttons";
+@use "components/forms";
+@use "components/accordion";
+@use "components/cta-band";

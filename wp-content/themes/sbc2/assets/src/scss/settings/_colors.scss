@@ -1,0 +1,180 @@
+// ============================================================
+// Struggle Bus Creative — Color tokens
+// Base palette is straight from the brand Figma ("colors" frame).
+// Semantic tokens are split into a light default (:root) and a
+// dark override ([data-theme="dark"]). Both modes are tuned so
+// text/background pairs clear WCAG AA (>=4.5:1 body, >=3:1 large).
+//
+// These are plain CSS custom properties, not Sass variables — see
+// DEV-README.md → "Light / dark theming" for why. Sass just gives us
+// a place to keep this organized; the cascade/output is identical to
+// the original tokens/colors.css.
+// ============================================================
+
+:root {
+	// ---- Base palette (raw brand swatches) ----
+	--sbc-paper:        #FFF9ED; // warm white
+	--sbc-cream:        #F8F1E4;
+	--sbc-paper-deep:   #F2E5D0;
+	--sbc-ink:          #171514; // near-black, warm
+	--sbc-dark:         #161A1D; // cool near-black
+
+	// primary (deep)
+	--sbc-blue:         #0C4242; // deep teal-blue
+	--sbc-green-dark:   #113513;
+	--sbc-yellow-dark:  #9F7300;
+	--sbc-red-dark:     #960712;
+
+	// current-web primary (mid)
+	--sbc-teal:         #0D8275;
+	--sbc-green:        #5E8B48;
+	--sbc-yellow:       #F6BD2A; // signature route yellow
+	--sbc-red:          #D94132;
+	--sbc-muted:        #6E665D;
+
+	// accents (bright)
+	--sbc-blue-accent:  #40BCB2;
+	--sbc-green-accent: #80BE15;
+	--sbc-mid-grey:     #B7AAA2;
+	--sbc-light-grey:   #DBD4CF;
+
+	// ---- Warm-paper neutral ramp (light) ----
+	--paper-0:   #FFFFFF;
+	--paper-100: #FFF9ED;
+	--paper-200: #F8F1E4;
+	--paper-300: #F2E5D0;
+	--paper-400: #E7DBC8;
+	--paper-500: #D8C9B2;
+
+	// ---- Warm-charcoal neutral ramp (dark) ----
+	--ink-950: #0E0C0A;
+	--ink-900: #15120F;
+	--ink-850: #1C1916;
+	--ink-800: #23201C;
+	--ink-700: #2E2A25;
+	--ink-600: #3C372F;
+	--ink-500: #5A534A;
+	--ink-400: #8A8176;
+
+	// =========================================================
+	// SEMANTIC — LIGHT (default)
+	// =========================================================
+	--color-bg:              var(--paper-100);
+	--color-bg-subtle:       var(--paper-200);
+	--color-surface:         var(--paper-0);
+	--color-surface-raised:  var(--paper-0);
+	--color-surface-sunken:  var(--paper-200);
+	--color-overlay:         rgba(23, 21, 20, 0.45);
+
+	--color-border:          var(--paper-400);
+	--color-border-strong:   var(--paper-500);
+	--color-border-focus:    var(--sbc-yellow);
+
+	--color-text:            var(--sbc-ink);
+	--color-text-muted:      var(--sbc-muted); // 5.5:1 on white
+	--color-text-subtle:     #6F665B; // large / secondary
+	--color-text-inverse:    var(--sbc-paper);
+
+	--color-primary:         var(--sbc-yellow);
+	--color-primary-hover:   #E7AF1E;
+	--color-primary-press:   #D49F12;
+	--color-on-primary:      var(--sbc-ink);
+
+	--color-accent:          var(--sbc-teal);
+	--color-link:            #0B6E63; // AA teal on light
+	--color-link-hover:      #08574E;
+
+	// status — text colors clear AA on their soft bg + on page bg
+	--color-success:         #2C5E1E;
+	--color-success-bg:      #E8F0DC;
+	--color-success-solid:   var(--sbc-green);
+	--color-on-success:      var(--sbc-paper);
+
+	--color-danger:          var(--sbc-red-dark);
+	--color-danger-bg:       #F8DCD8;
+	--color-danger-solid:    var(--sbc-red);
+	--color-on-danger:       var(--sbc-paper);
+
+	--color-warning:         #7A5800;
+	--color-warning-bg:      #F8EAC6;
+	--color-warning-solid:   var(--sbc-yellow);
+	--color-on-warning:      var(--sbc-ink);
+
+	--color-info:            #0B5E63;
+	--color-info-bg:         #D9EEEC;
+	--color-info-solid:      var(--sbc-teal);
+	--color-on-info:         var(--sbc-paper);
+
+	// focus ring
+	--color-focus-ring:      rgba(246, 189, 42, 0.55);
+
+	color-scheme: light;
+}
+
+// =========================================================
+// SEMANTIC — DARK  (the client portal default surface)
+// =========================================================
+[data-theme="dark"] {
+	--color-bg:              var(--ink-900);
+	--color-bg-subtle:       var(--ink-950);
+	--color-surface:         var(--ink-850);
+	--color-surface-raised:  var(--ink-800);
+	--color-surface-sunken:  var(--ink-950);
+	--color-overlay:         rgba(0, 0, 0, 0.62);
+
+	--color-border:          var(--ink-700);
+	--color-border-strong:   var(--ink-600);
+	--color-border-focus:    var(--sbc-yellow);
+
+	--color-text:            var(--sbc-paper);
+	--color-text-muted:      #B7AC9D; // 6.5:1 on surface
+	--color-text-subtle:     #ACA296; // large / secondary
+	--color-text-inverse:    var(--sbc-ink);
+
+	--color-primary:         var(--sbc-yellow);
+	--color-primary-hover:   #FFCB45;
+	--color-primary-press:   #E7AF1E;
+	--color-on-primary:      var(--sbc-ink);
+
+	--color-accent:          var(--sbc-blue-accent);
+	--color-link:            #4FD0C4; // AA teal on dark
+	--color-link-hover:      #74DBD1;
+
+	--color-success:         #9BD17A;
+	--color-success-bg:      #1B2814;
+	--color-success-solid:   var(--sbc-green);
+	--color-on-success:      var(--sbc-ink);
+
+	--color-danger:          #F0857A;
+	--color-danger-bg:       #2E1613;
+	--color-danger-solid:    var(--sbc-red);
+	--color-on-danger:       var(--sbc-paper);
+
+	--color-warning:         var(--sbc-yellow);
+	--color-warning-bg:      #2B2310;
+	--color-warning-solid:   var(--sbc-yellow);
+	--color-on-warning:      var(--sbc-ink);
+
+	--color-info:            #5FD3C8;
+	--color-info-bg:         #0E2725;
+	--color-info-solid:      var(--sbc-teal);
+	--color-on-info:         var(--sbc-paper);
+
+	--color-focus-ring:      rgba(246, 189, 42, 0.6);
+
+	color-scheme: dark;
+}
+
+// =========================================================
+// TAG / PILL palette — the colorful project chips in the portal.
+// Solid bright fills with a paired readable text color.
+// Mode-independent (bright pills read on both themes).
+// =========================================================
+:root {
+	--tag-teal-bg:   var(--sbc-blue-accent); --tag-teal-fg:   var(--sbc-ink);
+	--tag-green-bg:  var(--sbc-green-accent);--tag-green-fg:  var(--sbc-ink);
+	--tag-yellow-bg: var(--sbc-yellow);      --tag-yellow-fg: var(--sbc-ink);
+	--tag-red-bg:    var(--sbc-red);         --tag-red-fg:    var(--sbc-paper);
+	--tag-blue-bg:   var(--sbc-teal);        --tag-blue-fg:   var(--sbc-paper);
+	--tag-grey-bg:   var(--sbc-mid-grey);    --tag-grey-fg:   var(--sbc-ink);
+}

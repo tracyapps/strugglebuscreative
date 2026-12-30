@@ -1,0 +1,140 @@
+// ============================================================
+// Struggle Bus Creative — sbc2 theme
+// Main stylesheet entry point.
+//
+// Compiled by gulpfile.js → assets/dist/css/style.css
+// (filename + path are a hard dependency of the existing gulpfile —
+// do not rename or relocate this file without updating stylesTask).
+//
+// Sass module system (@use, not legacy @import). Most partials below
+// are pure CSS-output (custom properties / selectors), not Sass
+// variables or mixins — they're @use'd for their side-effecting CSS
+// emission, not for any namespaced symbol. Sass still compiles and
+// emits the rules inside a used module even when nothing is
+// referenced from its namespace, and de-dupes repeat @use of the
+// same file across the whole load graph.
+//
+// ORDER MATTERS — this list is also the cascade/emission order:
+//   settings  → design tokens (CSS custom properties), no selectors
+//   tools     → Sass mixins/functions for NEW code only (not used to
+//               retrofit any verbatim-ported section below)
+//   base      → reset, base element typography, utility classes
+//   layout    → site chrome: containers, skip-link, header, footer
+//   components → shared/reusable UI patterns used across multiple pages
+//   pages     → page-specific signature sections (1:1 with the
+//               original site's section markup, for traceability)
+// ============================================================
+
+// Settings — design tokens
+@use "settings/colors";
+// Aliased: settings/_typography.scss and base/_typography.scss share a
+// filename, and Sass's default @use namespace is derived from the
+// filename alone (not the full path) — both would default to the same
+// "typography" namespace and Sass errors with a duplicate-namespace
+// collision. Neither file is ever referenced via its namespace (both are
+// pure CSS-emission — tokens here, bare-element rules in base/), so the
+// alias just exists to keep the two filenames from colliding.
+@use "settings/typography" as settings-typography;
+@use "settings/spacing";
+@use "settings/motion";
+
+// Tools — Sass mixins/functions (emits no CSS on its own)
+@use "tools/mixins";
+
+// Base
+@use "base/reset";
+@use "base/typography" as base-typography;
+@use "base/utilities";
+
+// Layout
+@use "layout/containers";
+@use "layout/skip-link";
+@use "layout/header";
+@use "layout/footer";
+
+// Components
+@use "components/display-type";
+@use "components/buttons";
+@use "components/forms";
+@use "components/reveal";
+@use "components/breadcrumbs";
+@use "components/page-hero";
+@use "components/sec-head";
+@use "components/accordion";
+@use "components/cta-band";
+
+// Pages
+@use "pages/home";
+@use "pages/services";
+@use "pages/drive";
+@use "pages/about";
+@use "pages/work";
+@use "pages/case-study";
+
+// Public pages have long email addresses and an always-available project link.
+html { scroll-padding-top: 88px; }
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+.btn { white-space: normal; line-height: 1.25; text-align: center; max-width: 100%; }
+.btn svg { flex: none; }
+.magnetic, .footer__grid > *, .contact__grid > *, .apply-grid > *, .flagship > * { min-width: 0; }
+.magnetic { max-width: 100%; }
+.flagship__in > .btn, .audits .care__grid + p { margin-top: var(--space-7); }
+.audits { background: var(--color-bg-subtle); }
+.audits .care__grid + p { max-width: 68ch; }
+.audits .care-card .eyebrow { margin-bottom: var(--space-4); }
+.mobile-menu { visibility: hidden; }
+.mobile-menu[data-open="true"] { visibility: visible; }
+.svc-line__num { color: var(--color-text-muted); }
+.hero__title em { color: var(--color-text); }
+.stop h3 em.is-accent, .stop__id, .manifesto__big em { color: var(--sbc-yellow); }
+.site-footer .mono-tag { color: inherit; }
+.principle .n { color: var(--color-text-muted); }
+.swatch { width: 24px; height: 24px; }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-text); }
+.hero__title .ulroute { color: var(--route-accent); }
+.cta-band .btn--on-dark { color: var(--color-bg); border-color: currentColor; }
+.footer__brand .brand__name small { color: inherit; }
+:root[data-accent-choice="teal"], :root[data-accent-choice="red"] {
+	.btn--primary { --btn-bg: var(--route-accent-press); --btn-fg: #fff; }
+	.btn--primary:hover { --btn-bg: var(--sbc-ink); }
+}
+:focus-visible { outline: 3px solid var(--sbc-ink); box-shadow: 0 0 0 6px white; }
+@media (max-width: 640px) {
+	.nav { gap: 6px; }
+	.nav__right { gap: 6px; }
+	.nav__right .btn { font-size: 14px; padding: 9px 12px; }
+	.brand { gap: 6px; }
+	.nav .brand__name { font-size: 16px; }
+	.nav .brand__name small { letter-spacing: .1em; }
+	.nav .brand__mark { width: 32px; }
+	.hero__board { gap: 7px; padding-left: 10px; }
+	.hero__board .dot { flex-shrink: 0; }
+	.hero__title { font-size: clamp(36px, 12vw, 62px); }
+	.display-lg, .display-xl, .flagship h2, .svc-line__title, .stop { overflow-wrap: anywhere; }
+	.svc-line__num { display: none; }
+	.svc-line__head { grid-template-columns: minmax(0, 1fr) auto; }
+	.flagship, .cta-band, .form-card { padding: 24px; }
+	.btn--lg { padding-inline: 18px; }
+	.hero { padding-top: 24px; }
+}
+@media (max-width: 372px) {
+	.nav .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 640px) {
+	.hero__route { bottom: 0; top: auto; height: 60px; }
+	.hero__busline { bottom: 50%; }
+	.hero__bus { bottom: calc(50% - 14px); }
+	.hero__meta { gap: 18px 28px; }
+	.hero__meta .stat b { font-size: 24px; }
+	.hero { padding-bottom: 64px; }
+	.hero__board, .board-controls { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { animation: none !important; transition: none !important; }
+	.motion-toggle { display: none; }
+}
+html[data-motion="off"] * { animation-play-state: paused !important; transition: none !important; }
+@media (min-width: 641px) {
+	.hero { padding-top: clamp(44px, 5vw, 76px); }
+}

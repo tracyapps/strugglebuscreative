@@ -1,0 +1,34 @@
+// ============================================================
+// Struggle Bus Creative — shared internal page hero
+// Ported verbatim from pages.css. Used by every page template
+// except front-page.php, which has its own bigger .hero (see
+// pages/_home.scss) — the two are deliberately different scale.
+// ============================================================
+
+.page-hero {
+	position: relative; overflow: clip;
+	padding-top: clamp(40px, 6vw, 84px); padding-bottom: clamp(36px, 5vw, 64px);
+}
+.page-hero__inner { position: relative; z-index: 2; }
+.page-hero h1 { margin: 0 0 var(--space-5); max-width: 18ch; }
+.page-hero__lede { margin-top: var(--space-5); }
+.page-hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: var(--space-8); align-items: center; }
+
+.page-hero__route { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: clip; }
+.page-hero__busline {
+	position: absolute; left: 0; right: 0; bottom: 24%; height: 2px;
+	background: repeating-linear-gradient(90deg, var(--route-accent) 0 16px, transparent 16px 30px); opacity: .38;
+}
+.page-hero__bus {
+	position: absolute; bottom: calc(24% - 13px); left: -120px; width: 84px; color: var(--route-accent);
+	filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+}
+.is-ready .page-hero__bus { animation: busDrive calc(30s / max(var(--motion), .35)) linear infinite; }
+@media (prefers-reduced-motion: reduce) { .page-hero__bus { display: none; } }
+
+.page-hero__facts {
+	display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-10);
+	margin-top: var(--space-9); padding-top: var(--space-7); border-top: 1px solid var(--color-border);
+}
+.page-hero__facts .stat b { font-family: var(--font-display); font-size: 30px; display: block; line-height: 1; }
+.page-hero__facts .stat span { font-size: 13.5px; color: var(--color-text-muted); }

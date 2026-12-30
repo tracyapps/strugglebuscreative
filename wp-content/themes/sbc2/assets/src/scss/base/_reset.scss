@@ -1,0 +1,32 @@
+// ============================================================
+// Struggle Bus Creative — base reset
+// Ported verbatim from tokens/base.css (box model, body defaults,
+// selection, focus ring) plus the body/html behavior set up at the
+// top of sbc.css (overflow clipping, smooth scroll already lives
+// in settings/_motion.scss alongside its data-motion override).
+// ============================================================
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+	margin: 0;
+	font-family: var(--font-sans);
+	font-size: var(--text-base);
+	line-height: var(--leading-normal);
+	font-weight: var(--weight-regular);
+	color: var(--color-text);
+	background: var(--color-bg);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	overflow-x: clip;
+	min-height: 100vh;
+}
+
+::selection { background: var(--sbc-yellow); color: var(--sbc-ink); }
+
+:focus-visible {
+	outline: var(--border-width-strong) solid var(--color-border-focus);
+	outline-offset: 2px;
+}

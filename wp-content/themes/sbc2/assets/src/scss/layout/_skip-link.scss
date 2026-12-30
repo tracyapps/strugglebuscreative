@@ -1,0 +1,14 @@
+// ============================================================
+// Struggle Bus Creative — skip link (accessibility)
+// Ported verbatim from sbc.css. Markup target: header.php prints
+// `<a class="skip-link" href="#main">Skip to content</a>` as the
+// very first element in <body>.
+// ============================================================
+
+.skip-link {
+	position: fixed; left: 50%; top: 12px; transform: translate(-50%, -150%);
+	z-index: 2000; background: var(--color-text); color: var(--color-bg);
+	padding: 10px 18px; border-radius: var(--radius-pill); font-weight: 600;
+	transition: transform var(--dur-normal) var(--ease-out);
+}
+.skip-link:focus { transform: translate(-50%, 0); text-decoration: none; }

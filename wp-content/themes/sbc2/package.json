@@ -1,0 +1,25 @@
+{
+  "name": "sbc2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build pipeline (Sass, JS, SVG sprite, BrowserSync) for the Struggle Bus Creative WordPress theme.",
+  "scripts": {
+    "build": "gulp",
+    "dev": "gulp watch",
+    "styles": "gulp styles",
+    "editor-styles": "gulp editorStyles",
+    "scripts:build": "gulp scripts",
+    "svgs": "gulp svgs"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.2",
+    "gulp": "^4.0.2",
+    "gulp-concat": "^2.6.1",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-svg-sprite": "^2.0.3",
+    "gulp-terser": "^2.1.0",
+    "sass": "^1.77.8"
+  }
+}

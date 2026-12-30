@@ -93,4 +93,5 @@ Thumbs.db
 
 # and of course, track the theme and custom plugin
 !wp-content/themes/sbc
+!wp-content/themes/sbc2
 !wp-content/plugins/sbc-client-portal

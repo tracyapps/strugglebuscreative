@@ -1,0 +1,146 @@
+// ============================================================
+// Struggle Bus Creative — Services page signature sections
+// Ported verbatim from pages.css. Markup target: page-services.php.
+// .svc-line is its OWN colour-coded accordion (driven by an ACF
+// repeater field "service_lines", each row supplying a --line
+// colour custom field) — distinct from the shared .faq accordion
+// in components/_accordion.scss. .models pricing cards map to an
+// ACF repeater "engagement_models" with a "featured" true/false
+// toggle controlling the .model--feature variant.
+// ============================================================
+
+// flagship intro band
+.flagship {
+	background: var(--sbc-blue); color: var(--sbc-paper); border-radius: var(--radius-xl);
+	padding: clamp(32px, 5vw, 64px); position: relative; overflow: hidden;
+	display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(28px, 5vw, 64px); align-items: center;
+}
+@media (max-width: 860px) { .flagship { grid-template-columns: 1fr; } }
+.flagship::after {
+	content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+	background: radial-gradient(900px 500px at 88% -20%, color-mix(in oklab, var(--sbc-teal) 55%, transparent), transparent 60%);
+}
+.flagship__in { position: relative; z-index: 1; }
+.flagship .eyebrow { color: color-mix(in oklab, var(--sbc-paper) 72%, transparent); }
+.flagship .eyebrow::before { background: var(--route-accent); }
+.flagship h2 {
+	font-family: var(--font-display); color: var(--sbc-paper); font-size: clamp(28px, 4vw, 48px);
+	line-height: 1.04; margin: 0 0 var(--space-5);
+}
+.flagship p { color: color-mix(in oklab, var(--sbc-paper) 82%, transparent); font-size: 18px; max-width: 48ch; margin: 0; }
+// DOCUMENTED DEVIATION (DEV-README.md, Task #14): the static prototype
+// hand-writes `<em style="font-style:normal;color:var(--sbc-yellow);">`
+// inline around "off it" — same inline-style-on-content issue as the
+// Route stops (see pages/_home.scss's .stop h3 em.is-accent), fixed the
+// same way: page-services.php's ACF field expects `<em class="is-accent">`
+// instead, sanitized with a strict wp_kses() allow-list.
+.flagship p em.is-accent { font-style: normal; color: var(--sbc-yellow); }
+.flagship__list { position: relative; z-index: 1; display: grid; gap: 12px; }
+.flagship__list .row {
+	display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: var(--radius-md);
+	background: color-mix(in oklab, var(--sbc-paper) 8%, transparent);
+	border: 1px solid color-mix(in oklab, var(--sbc-paper) 16%, transparent);
+}
+.flagship__list .ico {
+	width: 34px; height: 34px; border-radius: var(--radius-sm); background: var(--route-accent);
+	color: var(--sbc-ink); display: grid; place-items: center; flex: none;
+}
+.flagship__list .ico svg { width: 18px; height: 18px; }
+.flagship__list b { color: var(--sbc-paper); font-size: 15.5px; }
+
+// the catalog accordion (colour-coded route lines)
+.catalog { border-top: 1px solid var(--color-border); margin-top: var(--space-4); }
+.svc-line { border-bottom: 1px solid var(--color-border); position: relative; --line: var(--sbc-yellow); }
+.svc-line::before {
+	content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--line);
+	transform: scaleY(0); transform-origin: top; transition: transform var(--dur-normal) var(--ease-out); border-radius: 4px;
+}
+.svc-line:hover::before, .svc-line[data-open="true"]::before { transform: scaleY(1); }
+.svc-line__head {
+	display: grid; grid-template-columns: auto 1fr auto; gap: clamp(16px, 3vw, 36px);
+	align-items: center; width: 100%; text-align: left; background: none; border: none; cursor: pointer; font: inherit;
+	color: var(--color-text); padding: clamp(22px, 3vw, 34px) 0 clamp(22px, 3vw, 34px) clamp(16px, 2.4vw, 28px);
+	transition: padding-left var(--dur-normal) var(--ease-out);
+}
+.svc-line__num {
+	font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--line);
+	letter-spacing: .04em; align-self: start; padding-top: 8px;
+}
+.svc-line__title h3 {
+	font-family: var(--font-display); font-weight: 400; font-size: clamp(23px, 3.1vw, 40px);
+	line-height: 1.04; margin: 0 0 6px;
+}
+.svc-line__one { color: var(--color-text-muted); font-size: clamp(15px, 1.6vw, 17px); margin: 0; max-width: 52ch; }
+.svc-line__toggle {
+	width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--color-border-strong);
+	display: grid; place-items: center; color: var(--color-text); flex: none; align-self: start;
+	transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.svc-line__toggle svg { width: 20px; height: 20px; transition: transform var(--dur-normal) var(--ease-out); }
+.svc-line__head:hover .svc-line__toggle { border-color: var(--line); }
+.svc-line[data-open="true"] .svc-line__toggle { background: var(--line); border-color: var(--line); color: var(--sbc-ink); }
+.svc-line[data-open="true"] .svc-line__toggle svg { transform: rotate(135deg); }
+
+.svc-line__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-slow) var(--ease-out); }
+.svc-line[data-open="true"] .svc-line__panel { grid-template-rows: 1fr; }
+.svc-line__panel > div { overflow: hidden; min-height: 0; }
+.svc-line__body {
+	padding: 0 0 clamp(28px, 4vw, 44px) clamp(16px, 2.4vw, 28px);
+	display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 56px);
+}
+@media (max-width: 760px) { .svc-line__body { grid-template-columns: 1fr; gap: var(--space-6); } }
+.svc-line__body p { color: var(--color-text-muted); font-size: 16.5px; line-height: 1.6; margin: 0 0 var(--space-5); }
+.svc-line__deliv h4 {
+	font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+	color: var(--color-text-subtle); margin: 0 0 var(--space-4);
+}
+.svc-line__deliv ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.svc-line__deliv li { display: flex; align-items: flex-start; gap: 10px; font-size: 15.5px; }
+.svc-line__deliv li svg { width: 18px; height: 18px; color: var(--line); flex: none; margin-top: 2px; }
+.svc-line__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-6); }
+.svc-line__tags span {
+	font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .04em;
+	padding: 6px 12px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--line) 18%, transparent);
+	color: color-mix(in oklab, var(--line) 72%, var(--color-text));
+}
+
+// capability quick-grid
+.cap-grid {
+	display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1px;
+	background: var(--color-border); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden;
+}
+.cap {
+	background: var(--color-surface); padding: var(--space-6); display: flex; flex-direction: column; gap: 8px;
+	transition: background var(--dur-fast);
+}
+.cap:hover { background: var(--color-surface-sunken); }
+.cap .ico {
+	width: 38px; height: 38px; border-radius: var(--radius-sm); display: grid; place-items: center;
+	background: var(--color-surface-sunken); color: var(--color-accent); margin-bottom: 4px;
+}
+.cap:hover .ico { background: var(--route-accent); color: var(--sbc-ink); }
+.cap .ico svg { width: 20px; height: 20px; }
+.cap b { font-size: 16px; }
+.cap span { font-size: 13.5px; color: var(--color-text-muted); }
+
+// engagement models
+.models { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+@media (max-width: 920px) { .models { grid-template-columns: 1fr; } }
+.model {
+	border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-8);
+	background: var(--color-surface); display: flex; flex-direction: column; position: relative;
+}
+.model--feature { border-color: var(--route-accent); border-width: 2px; box-shadow: var(--shadow-md); }
+.model__tag {
+	position: absolute; top: -13px; left: var(--space-8); font-family: var(--font-mono); font-size: 11px;
+	font-weight: 600; letter-spacing: .1em; text-transform: uppercase; background: var(--route-accent); color: var(--sbc-ink);
+	padding: 5px 12px; border-radius: var(--radius-pill);
+}
+.model h3 { font-size: 24px; margin: 0 0 6px; }
+.model__price { font-family: var(--font-display); font-size: 34px; line-height: 1; margin: var(--space-3) 0 4px; }
+.model__price small { font-family: var(--font-sans); font-size: 14px; color: var(--color-text-subtle); font-weight: 500; }
+.model > p { color: var(--color-text-muted); font-size: 15px; margin: 0 0 var(--space-6); }
+.model ul { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: grid; gap: 12px; }
+.model li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.model li svg { width: 18px; height: 18px; color: var(--color-success-solid); flex: none; margin-top: 2px; }
+.model .btn { margin-top: auto; }

@@ -1,0 +1,26 @@
+// ============================================================
+// Struggle Bus Creative — small base helper classes
+// Ported verbatim from tokens/base.css.
+// ============================================================
+
+@use "../tools/mixins";
+
+// NEW for this theme (Task #14 accessibility pass) — not in the ported
+// CSS. Exposes tools/_mixins.scss's pre-written `visually-hidden` mixin
+// as a class so JS-inserted status text (e.g. pages.js's work-filter
+// result announcer) has something to apply without reaching for an
+// inline style. See DEV-README.md, Task #14.
+.visually-hidden { @include mixins.visually-hidden; }
+
+.sbc-display { font-family: var(--font-display); letter-spacing: var(--tracking-tight); }
+
+.sbc-overline {
+	font-family: var(--font-sans);
+	font-size: var(--text-xs);
+	font-weight: var(--weight-semibold);
+	text-transform: uppercase;
+	letter-spacing: var(--tracking-caps);
+	color: var(--color-text-muted);
+}
+
+.sbc-mono { font-family: var(--font-mono); }

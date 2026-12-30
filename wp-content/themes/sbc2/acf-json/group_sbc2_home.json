@@ -1,0 +1,487 @@
+{
+	"key": "group_sbc2home_root",
+	"title": "Homepage Content",
+	"fields": [
+		{
+			"key": "field_sbc2home_tab_hero",
+			"label": "Hero",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2home_hero_board_note",
+			"label": "Boarding note",
+			"name": "hero_board_note",
+			"type": "text",
+			"instructions": "Small text next to the “Now boarding” pill.",
+			"default_value": "Small teams & nonprofits welcome"
+		},
+		{
+			"key": "field_sbc2home_hero_title_line1",
+			"label": "Title — line 1",
+			"name": "hero_title_line1",
+			"type": "text",
+			"default_value": "Your brand."
+		},
+		{
+			"key": "field_sbc2home_hero_title_line2",
+			"label": "Title — line 2",
+			"name": "hero_title_line2",
+			"type": "text",
+			"default_value": "Your website."
+		},
+		{
+			"key": "field_sbc2home_hero_title_emphasis",
+			"label": "Title — line 3 (emphasised phrase)",
+			"name": "hero_title_emphasis",
+			"type": "text",
+			"instructions": "Rendered in italics with the hand-drawn underline, e.g. “struggle bus”.",
+			"default_value": "Unstuck"
+		},
+		{
+			"key": "field_sbc2home_hero_title_suffix",
+			"label": "Title — line 3 (trailing punctuation)",
+			"name": "hero_title_suffix",
+			"type": "text",
+			"default_value": "."
+		},
+		{
+			"key": "field_sbc2home_hero_lede",
+			"label": "Lede paragraph",
+			"name": "hero_lede",
+			"type": "textarea",
+			"rows": 3,
+			"default_value": "We design brands, build accessible WordPress sites and create campaigns for small teams. Already have a site? We can test where customers get stuck and help you fix it."
+		},
+		{
+			"key": "field_sbc2home_hero_cta_primary_label",
+			"label": "Primary CTA label",
+			"name": "hero_cta_primary_label",
+			"type": "text",
+			"default_value": "Start a project"
+		},
+		{
+			"key": "field_sbc2home_hero_cta_secondary_label",
+			"label": "Secondary CTA label",
+			"name": "hero_cta_secondary_label",
+			"type": "text",
+			"default_value": "Explore accessibility audits"
+		},
+		{
+			"key": "field_sbc2home_hero_stats",
+			"label": "Stats row",
+			"name": "hero_stats",
+			"type": "repeater",
+			"instructions": "The three Brand / Web / Accessibility stat blocks under the hero CTAs.",
+			"min": 0,
+			"max": 0,
+			"layout": "table",
+			"button_label": "Add stat",
+			"sub_fields": [
+				{
+					"key": "field_sbc2home_hero_stat_label",
+					"label": "Label",
+					"name": "label",
+					"type": "text"
+				},
+				{
+					"key": "field_sbc2home_hero_stat_description",
+					"label": "Description",
+					"name": "description",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"key": "field_sbc2home_tab_board",
+			"label": "Departure Board",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2home_board_items",
+			"label": "Scrolling phrases",
+			"name": "board_items",
+			"type": "repeater",
+			"instructions": "Short “stuck” phrases for the decorative marquee strip under the hero. The template repeats this list automatically to keep the scroll seamless — no need to duplicate entries here.",
+			"min": 0,
+			"max": 0,
+			"layout": "table",
+			"button_label": "Add phrase",
+			"sub_fields": [
+				{
+					"key": "field_sbc2home_board_item_phrase",
+					"label": "Phrase",
+					"name": "phrase",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"key": "field_sbc2home_tab_services",
+			"label": "Services Teaser",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2home_services_eyebrow",
+			"label": "Eyebrow",
+			"name": "services_eyebrow",
+			"type": "text",
+			"default_value": "Routes we run"
+		},
+		{
+			"key": "field_sbc2home_services_heading_line1",
+			"label": "Heading — line 1",
+			"name": "services_heading_line1",
+			"type": "text",
+			"default_value": "Three ways to get"
+		},
+		{
+			"key": "field_sbc2home_services_heading_line2",
+			"label": "Heading — line 2",
+			"name": "services_heading_line2",
+			"type": "text",
+			"default_value": "back on the road."
+		},
+		{
+			"key": "field_sbc2home_services_lede",
+			"label": "Lede",
+			"name": "services_lede",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "Bring us a new idea, an unfinished redesign or a campaign that needs a little help getting out the door."
+		},
+		{
+			"key": "field_sbc2home_services_cards",
+			"label": "Service cards",
+			"name": "services_cards",
+			"type": "repeater",
+			"instructions": "Usually three — Brand & Identity / Websites & Digital / Social & Content — but the template will lay out however many are added.",
+			"min": 0,
+			"max": 0,
+			"layout": "block",
+			"button_label": "Add service card",
+			"sub_fields": [
+				{
+					"key": "field_sbc2home_svc_route_label",
+					"label": "Route label",
+					"name": "route_label",
+					"type": "text",
+					"instructions": "e.g. “ROUTE 01”",
+					"wrapper": {
+						"width": "20"
+					}
+				},
+				{
+					"key": "field_sbc2home_svc_icon",
+					"label": "Icon",
+					"name": "icon",
+					"type": "select",
+					"choices": {
+						"svc-brand": "Compass (Brand & Identity)",
+						"svc-web": "Browser (Websites & Digital)",
+						"svc-social": "Chat bubble (Social & Content)"
+					},
+					"default_value": "svc-brand",
+					"wrapper": {
+						"width": "20"
+					}
+				},
+				{
+					"key": "field_sbc2home_svc_title",
+					"label": "Title",
+					"name": "title",
+					"type": "text",
+					"wrapper": {
+						"width": "60"
+					}
+				},
+				{
+					"key": "field_sbc2home_svc_description",
+					"label": "Description",
+					"name": "description",
+					"type": "textarea",
+					"rows": 2
+				},
+				{
+					"key": "field_sbc2home_svc_link",
+					"label": "Link",
+					"name": "link",
+					"type": "link",
+					"instructions": "Usually a services page anchor, e.g. /services/#brand"
+				},
+				{
+					"key": "field_sbc2home_svc_foot_label",
+					"label": "Footer link label",
+					"name": "foot_label",
+					"type": "text",
+					"default_value": "Explore the route"
+				}
+			]
+		},
+		{
+			"key": "field_sbc2home_tab_route",
+			"label": "The Route",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2home_route_eyebrow",
+			"label": "Eyebrow",
+			"name": "route_eyebrow",
+			"type": "text",
+			"default_value": "The Route · How we work"
+		},
+		{
+			"key": "field_sbc2home_route_heading_line1",
+			"label": "Heading — line 1",
+			"name": "route_heading_line1",
+			"type": "text",
+			"default_value": "We don't just floor it."
+		},
+		{
+			"key": "field_sbc2home_route_heading_line2",
+			"label": "Heading — line 2",
+			"name": "route_heading_line2",
+			"type": "text",
+			"default_value": "We map the whole trip."
+		},
+		{
+			"key": "field_sbc2home_route_lede",
+			"label": "Lede",
+			"name": "route_lede",
+			"type": "textarea",
+			"rows": 3,
+			"default_value": "You bring the problem. Together we set a budget, agree on what success looks like and make a plan your team can keep using."
+		},
+		{
+			"key": "field_sbc2home_route_stops",
+			"label": "Route stops",
+			"name": "route_stops",
+			"type": "repeater",
+			"instructions": "Each stop generates BOTH its entry in the scrolling list AND its matching button in the legend above — add/remove/reorder rows here and both stay in sync automatically. Don't try to manage the legend separately.",
+			"min": 1,
+			"max": 0,
+			"layout": "block",
+			"button_label": "Add stop",
+			"sub_fields": [
+				{
+					"key": "field_sbc2home_stop_chip",
+					"label": "Chip label",
+					"name": "chip_label",
+					"type": "text",
+					"instructions": "e.g. “STOP 01”",
+					"wrapper": {
+						"width": "20"
+					}
+				},
+				{
+					"key": "field_sbc2home_stop_name",
+					"label": "Stop name",
+					"name": "stop_name",
+					"type": "text",
+					"instructions": "e.g. “All Aboard” — used in the chip line and built into the legend button automatically.",
+					"wrapper": {
+						"width": "40"
+					}
+				},
+				{
+					"key": "field_sbc2home_stop_legend_number",
+					"label": "Legend number",
+					"name": "legend_number",
+					"type": "text",
+					"instructions": "e.g. “01” — combined with the stop name above as the legend button text (“01 · All Aboard”).",
+					"wrapper": {
+						"width": "40"
+					}
+				},
+				{
+					"key": "field_sbc2home_stop_title",
+					"label": "Title",
+					"name": "title",
+					"type": "text"
+				},
+				{
+					"key": "field_sbc2home_stop_body",
+					"label": "Body",
+					"name": "body",
+					"type": "textarea",
+					"rows": 3
+				},
+				{
+					"key": "field_sbc2home_stop_aside1_label",
+					"label": "Aside 1 — label",
+					"name": "aside1_label",
+					"type": "text",
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2home_stop_aside1_value",
+					"label": "Aside 1 — value",
+					"name": "aside1_value",
+					"type": "text",
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2home_stop_aside2_label",
+					"label": "Aside 2 — label",
+					"name": "aside2_label",
+					"type": "text",
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2home_stop_aside2_value",
+					"label": "Aside 2 — value",
+					"name": "aside2_value",
+					"type": "text",
+					"wrapper": {
+						"width": "25"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2home_tab_care",
+			"label": "Care Grid",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2home_care_eyebrow",
+			"label": "Eyebrow",
+			"name": "care_eyebrow",
+			"type": "text",
+			"default_value": "Why ride with us"
+		},
+		{
+			"key": "field_sbc2home_care_heading",
+			"label": "Heading",
+			"name": "care_heading",
+			"type": "text",
+			"default_value": "A studio that treats getting stuck as normal."
+		},
+		{
+			"key": "field_sbc2home_care_cards",
+			"label": "Care cards",
+			"name": "care_cards",
+			"type": "repeater",
+			"min": 0,
+			"max": 0,
+			"layout": "block",
+			"button_label": "Add card",
+			"sub_fields": [
+				{
+					"key": "field_sbc2home_care_icon",
+					"label": "Icon",
+					"name": "icon",
+					"type": "select",
+					"choices": {
+						"care-strategy": "Compass-target (Strategy rides up front)",
+						"care-jargon": "Flag (No jargon tolls)",
+						"care-drive": "Steering (You leave knowing how to drive)"
+					},
+					"default_value": "care-strategy",
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2home_care_title",
+					"label": "Title",
+					"name": "title",
+					"type": "text",
+					"wrapper": {
+						"width": "75"
+					}
+				},
+				{
+					"key": "field_sbc2home_care_body",
+					"label": "Body",
+					"name": "body",
+					"type": "textarea",
+					"rows": 2
+				}
+			]
+		},
+		{
+			"key": "field_sbc2home_tab_contact",
+			"label": "Contact",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2home_contact_eyebrow",
+			"label": "Eyebrow",
+			"name": "contact_eyebrow",
+			"type": "text",
+			"default_value": "Last stop · Say hi"
+		},
+		{
+			"key": "field_sbc2home_contact_heading_line1",
+			"label": "Heading — line 1",
+			"name": "contact_heading_line1",
+			"type": "text",
+			"default_value": "What’s stuck?"
+		},
+		{
+			"key": "field_sbc2home_contact_heading_line2",
+			"label": "Heading — line 2",
+			"name": "contact_heading_line2",
+			"type": "text",
+			"default_value": "Let’s talk."
+		},
+		{
+			"key": "field_sbc2home_contact_lede",
+			"label": "Lede",
+			"name": "contact_lede",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "Tell us what you’re working on, who it’s for and what you’d like to change. A rough idea is plenty. We’ll reply with a place to start."
+		},
+		{
+			"key": "field_sbc2home_contact_email",
+			"label": "Contact email",
+			"name": "contact_email",
+			"type": "email",
+			"default_value": "hello@strugglebuscreative.com"
+		},
+		{
+			"key": "field_sbc2home_contact_form_shortcode",
+			"label": "Formidable form shortcode",
+			"name": "contact_form_shortcode",
+			"type": "text",
+			"instructions": "Paste the Formidable Forms shortcode for the project-enquiry form here once it's built (Task #11), e.g. [formidable id=2]. Until filled in, the template shows a clearly-marked placeholder instead of a broken form."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_type",
+				"operator": "==",
+				"value": "front_page"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Section-by-section content for the homepage (front-page.php). Attached to whichever Page is set as the static front page in Settings → Reading.",
+	"show_in_rest": 0
+}

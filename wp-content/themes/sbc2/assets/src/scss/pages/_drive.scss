@@ -1,0 +1,68 @@
+// ============================================================
+// Struggle Bus Creative — Drive With Us signature sections
+// Ported verbatim from pages.css. Markup target: page-drive.php.
+// .seat-row entries come from an ACF repeater "open_seats" on the
+// page (role/meta/link). The application form itself is Formidable
+// Forms Pro (per the binding decision to use Formidable for the
+// driver application) — .form-progress in components/_forms.scss
+// drives the live-progress meter via assets/src/js/sbc.js.
+// ============================================================
+
+.seats-board {
+	border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden;
+	background: var(--color-surface); box-shadow: var(--shadow-sm);
+}
+.seats-board__head {
+	display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-4);
+	padding: var(--space-5) var(--space-7); background: var(--color-text); color: var(--color-bg);
+}
+.seats-board__head .ttl {
+	font-family: var(--font-mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+	display: flex; align-items: center; gap: 12px;
+}
+.seats-board__head .ttl .dot {
+	width: 8px; height: 8px; border-radius: 50%; background: var(--sbc-green-accent);
+	box-shadow: 0 0 0 0 color-mix(in oklab, var(--sbc-green-accent) 60%, transparent); animation: pulse 2.4s var(--ease-out) infinite;
+}
+@media (prefers-reduced-motion: reduce) { .seats-board__head .ttl .dot { animation: none; } }
+.seats-board__head .count { font-family: var(--font-mono); font-size: 12px; color: color-mix(in oklab, var(--color-bg) 70%, transparent); }
+.seat-row {
+	display: grid; grid-template-columns: 1.6fr 1fr 1fr auto; gap: var(--space-5); align-items: center;
+	padding: var(--space-6) var(--space-7); border-top: 1px solid var(--color-border); text-decoration: none; color: var(--color-text);
+	transition: background var(--dur-fast);
+}
+.seat-row:first-of-type { border-top: none; }
+.seat-row:hover { background: var(--color-surface-sunken); text-decoration: none; }
+.seat-row__role { display: flex; flex-direction: column; gap: 3px; }
+.seat-row__role b { font-family: var(--font-display); font-size: 20px; font-weight: 400; }
+.seat-row__role span { font-size: 13.5px; color: var(--color-text-muted); }
+.seat-row__meta {
+	font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .04em; color: var(--color-text-muted);
+	display: flex; align-items: center; gap: 8px;
+}
+.seat-row__meta svg { width: 15px; height: 15px; opacity: .7; flex: none; }
+.seat-row__go { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.seat-row__go svg { width: 17px; height: 17px; transition: transform var(--dur-fast) var(--ease-out); }
+.seat-row:hover .seat-row__go svg { transform: translateX(4px); }
+@media (max-width: 760px) {
+	.seat-row { grid-template-columns: 1fr auto; gap: 10px; }
+	.seat-row__meta { grid-column: 1 / -1; }
+}
+
+.perks { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
+@media (max-width: 720px) { .perks { grid-template-columns: 1fr; } }
+.perk {
+	display: flex; gap: var(--space-4); padding: var(--space-6); border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg); background: var(--color-surface);
+}
+.perk .ico {
+	width: 46px; height: 46px; border-radius: var(--radius-md); display: grid; place-items: center; flex: none;
+	background: var(--color-surface-sunken); color: var(--color-accent);
+}
+.perk .ico svg { width: 24px; height: 24px; }
+.perk b { display: block; font-size: 17px; margin-bottom: 4px; }
+.perk p { margin: 0; font-size: 14.5px; color: var(--color-text-muted); line-height: 1.5; }
+
+.apply-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+@media (max-width: 900px) { .apply-grid { grid-template-columns: 1fr; } }
+.upload-note { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-subtle); margin-top: 6px; }

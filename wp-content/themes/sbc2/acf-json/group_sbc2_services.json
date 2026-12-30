@@ -1,0 +1,641 @@
+{
+	"key": "group_sbc2services_root",
+	"title": "Services Page Content",
+	"fields": [
+		{
+			"key": "field_sbc2svc_tab_hero",
+			"label": "Page Hero",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2svc_hero_eyebrow",
+			"label": "Eyebrow",
+			"name": "hero_eyebrow",
+			"type": "text",
+			"default_value": "Routes we run"
+		},
+		{
+			"key": "field_sbc2svc_hero_heading_line1",
+			"label": "Heading — line 1",
+			"name": "hero_heading_line1",
+			"type": "text",
+			"default_value": "Brand, web",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_hero_heading_line2",
+			"label": "Heading — line 2",
+			"name": "hero_heading_line2",
+			"type": "text",
+			"default_value": "& creative.",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_hero_lede",
+			"label": "Lede",
+			"name": "hero_lede",
+			"type": "textarea",
+			"rows": 3,
+			"default_value": "A new identity, a better website or a campaign people remember. We help you decide what to tackle first and design for accessibility from the start."
+		},
+		{
+			"key": "field_sbc2svc_hero_cta_label",
+			"label": "Primary CTA label",
+			"name": "hero_cta_label",
+			"type": "text",
+			"default_value": "Start a project",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_hero_cta_url",
+			"label": "Primary CTA URL",
+			"name": "hero_cta_url",
+			"type": "text",
+			"instructions": "Defaults to the homepage contact section if left blank.",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_hero_secondary_label",
+			"label": "Secondary CTA label",
+			"name": "hero_secondary_label",
+			"type": "text",
+			"default_value": "Accessibility audits",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_hero_secondary_anchor",
+			"label": "Secondary CTA anchor",
+			"name": "hero_secondary_anchor",
+			"type": "text",
+			"default_value": "#accessibility",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_hero_stats",
+			"label": "Hero stats",
+			"name": "hero_stats",
+			"type": "repeater",
+			"layout": "table",
+			"button_label": "Add stat",
+			"sub_fields": [
+				{
+					"key": "field_sbc2svc_hero_stat_value",
+					"label": "Value",
+					"name": "stat_value",
+					"type": "text",
+					"wrapper": {
+						"width": "30"
+					}
+				},
+				{
+					"key": "field_sbc2svc_hero_stat_label",
+					"label": "Label",
+					"name": "stat_label",
+					"type": "text",
+					"wrapper": {
+						"width": "70"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2svc_tab_flagship",
+			"label": "Flagship",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2svc_flagship_eyebrow",
+			"label": "Eyebrow",
+			"name": "flagship_eyebrow",
+			"type": "text",
+			"default_value": "Brand & web design",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_flagship_heading",
+			"label": "Heading",
+			"name": "flagship_heading",
+			"type": "text",
+			"default_value": "From a new look to a working website.",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_flagship_body",
+			"label": "Body",
+			"name": "flagship_body",
+			"type": "textarea",
+			"rows": 4,
+			"instructions": "Wrap a single accent word in <em class=\"is-accent\">…</em> — matches the hand-off's highlighted “off it” (see route.php's same documented deviation). Only <em class=\"is-accent\"> is allowed; anything else is stripped.",
+			"default_value": "Maybe your logo still fits, but your website makes it hard to book an appointment. Maybe the whole thing needs a rethink. We’ll figure out what to keep, design what’s missing and show your team how to run it."
+		},
+		{
+			"key": "field_sbc2svc_flagship_cta_label",
+			"label": "CTA label",
+			"name": "flagship_cta_label",
+			"type": "text",
+			"default_value": "Talk through a project"
+		},
+		{
+			"key": "field_sbc2svc_flagship_points",
+			"label": "Flagship points",
+			"name": "flagship_points",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add point",
+			"sub_fields": [
+				{
+					"key": "field_sbc2svc_flagship_point_icon",
+					"label": "Icon",
+					"name": "icon",
+					"type": "select",
+					"choices": {
+						"care-strategy": "Bullseye (strategy)",
+						"flagship-channels": "Bar chart (channels)",
+						"flagship-roadmap": "Checklist (roadmap)",
+						"care-drive": "Seats (training)"
+					},
+					"wrapper": {
+						"width": "30"
+					}
+				},
+				{
+					"key": "field_sbc2svc_flagship_point_text",
+					"label": "Statement",
+					"name": "text",
+					"type": "text",
+					"wrapper": {
+						"width": "70"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2svc_tab_catalog",
+			"label": "Catalog",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2svc_catalog_eyebrow",
+			"label": "Eyebrow",
+			"name": "catalog_eyebrow",
+			"type": "text",
+			"default_value": "The full map",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_catalog_heading_line1",
+			"label": "Heading — line 1",
+			"name": "catalog_heading_line1",
+			"type": "text",
+			"default_value": "Pick a line.",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2svc_catalog_heading_line2",
+			"label": "Heading — line 2",
+			"name": "catalog_heading_line2",
+			"type": "text",
+			"default_value": "Or ride them all.",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2svc_catalog_lede",
+			"label": "Lede",
+			"name": "catalog_lede",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "Tap any line to see what's on board — what we do, what you walk away with, and the tools we drive. Most projects run two or three lines together."
+		},
+		{
+			"key": "field_sbc2svc_service_lines",
+			"label": "Service lines",
+			"name": "service_lines",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add service line",
+			"instructions": "Numbered 01–09 automatically in the order listed here — reorder rows to renumber.",
+			"sub_fields": [
+				{
+					"key": "field_sbc2svc_line_color",
+					"label": "Line colour",
+					"name": "line_color",
+					"type": "select",
+					"choices": {
+						"sbc-yellow": "Yellow",
+						"sbc-red": "Red",
+						"sbc-teal": "Teal",
+						"sbc-blue-accent": "Blue accent",
+						"sbc-green": "Green",
+						"sbc-green-accent": "Green accent",
+						"sbc-mid-grey": "Mid grey"
+					},
+					"default_value": "sbc-yellow",
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2svc_line_anchor",
+					"label": "Anchor ID",
+					"name": "anchor_id",
+					"type": "text",
+					"instructions": "Optional. Lets footer/teaser links deep-link to this line, e.g. “brand” for /services/#brand.",
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2svc_line_open_default",
+					"label": "Open by default",
+					"name": "open_by_default",
+					"type": "true_false",
+					"ui": 1,
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2svc_line_title",
+					"label": "Title",
+					"name": "title",
+					"type": "text"
+				},
+				{
+					"key": "field_sbc2svc_line_one_liner",
+					"label": "One-liner",
+					"name": "one_liner",
+					"type": "text"
+				},
+				{
+					"key": "field_sbc2svc_line_body",
+					"label": "Body",
+					"name": "body",
+					"type": "textarea",
+					"rows": 3
+				},
+				{
+					"key": "field_sbc2svc_line_tags",
+					"label": "Tags",
+					"name": "tags",
+					"type": "repeater",
+					"layout": "table",
+					"button_label": "Add tag",
+					"sub_fields": [
+						{
+							"key": "field_sbc2svc_line_tag_label",
+							"label": "Tag",
+							"name": "label",
+							"type": "text"
+						}
+					]
+				},
+				{
+					"key": "field_sbc2svc_line_deliverables",
+					"label": "Deliverables (“On board”)",
+					"name": "deliverables",
+					"type": "repeater",
+					"layout": "table",
+					"button_label": "Add deliverable",
+					"sub_fields": [
+						{
+							"key": "field_sbc2svc_line_deliverable_label",
+							"label": "Deliverable",
+							"name": "label",
+							"type": "text"
+						}
+					]
+				}
+			]
+		},
+		{
+			"key": "field_sbc2svc_tab_models",
+			"label": "Engagement Models",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2svc_models_eyebrow",
+			"label": "Eyebrow",
+			"name": "models_eyebrow",
+			"type": "text",
+			"default_value": "Ways to ride",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_models_heading_line1",
+			"label": "Heading — line 1",
+			"name": "models_heading_line1",
+			"type": "text",
+			"default_value": "Three ways to",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2svc_models_heading_line2",
+			"label": "Heading — line 2",
+			"name": "models_heading_line2",
+			"type": "text",
+			"default_value": "book a seat.",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2svc_models_lede",
+			"label": "Lede",
+			"name": "models_lede",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "However you start, you get the same strategy-first approach and the same honest pricing. No jargon tolls."
+		},
+		{
+			"key": "field_sbc2svc_engagement_models",
+			"label": "Models",
+			"name": "engagement_models",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add model",
+			"sub_fields": [
+				{
+					"key": "field_sbc2svc_model_name",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"wrapper": {
+						"width": "40"
+					}
+				},
+				{
+					"key": "field_sbc2svc_model_featured",
+					"label": "Featured (“Most booked” styling)",
+					"name": "featured",
+					"type": "true_false",
+					"ui": 1,
+					"wrapper": {
+						"width": "30"
+					}
+				},
+				{
+					"key": "field_sbc2svc_model_tag_label",
+					"label": "Featured tag label",
+					"name": "tag_label",
+					"type": "text",
+					"default_value": "Most booked",
+					"conditional_logic": [
+						[
+							{
+								"field": "field_sbc2svc_model_featured",
+								"operator": "==",
+								"value": "1"
+							}
+						]
+					],
+					"wrapper": {
+						"width": "30"
+					}
+				},
+				{
+					"key": "field_sbc2svc_model_price_amount",
+					"label": "Price",
+					"name": "price_amount",
+					"type": "text",
+					"instructions": "e.g. “From $4k” or “Custom”",
+					"wrapper": {
+						"width": "50"
+					}
+				},
+				{
+					"key": "field_sbc2svc_model_price_suffix",
+					"label": "Price suffix",
+					"name": "price_suffix",
+					"type": "text",
+					"instructions": "e.g. “/ fixed”",
+					"wrapper": {
+						"width": "50"
+					}
+				},
+				{
+					"key": "field_sbc2svc_model_description",
+					"label": "Description",
+					"name": "description",
+					"type": "textarea",
+					"rows": 2
+				},
+				{
+					"key": "field_sbc2svc_model_bullets",
+					"label": "Bullets",
+					"name": "bullets",
+					"type": "repeater",
+					"layout": "table",
+					"button_label": "Add bullet",
+					"sub_fields": [
+						{
+							"key": "field_sbc2svc_model_bullet_label",
+							"label": "Bullet",
+							"name": "label",
+							"type": "text"
+						}
+					]
+				},
+				{
+					"key": "field_sbc2svc_model_button_label",
+					"label": "Button label",
+					"name": "button_label",
+					"type": "text",
+					"wrapper": {
+						"width": "33"
+					}
+				},
+				{
+					"key": "field_sbc2svc_model_button_url",
+					"label": "Button URL",
+					"name": "button_url",
+					"type": "text",
+					"instructions": "Defaults to the homepage contact section if left blank.",
+					"wrapper": {
+						"width": "33"
+					}
+				},
+				{
+					"key": "field_sbc2svc_model_button_style",
+					"label": "Button style",
+					"name": "button_style",
+					"type": "select",
+					"choices": {
+						"solid": "Solid (primary)",
+						"ghost": "Ghost"
+					},
+					"default_value": "ghost",
+					"wrapper": {
+						"width": "34"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2svc_tab_faq",
+			"label": "FAQ",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2svc_faq_eyebrow",
+			"label": "Eyebrow",
+			"name": "faq_eyebrow",
+			"type": "text",
+			"default_value": "Before you board",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_faq_heading_line1",
+			"label": "Heading — line 1",
+			"name": "faq_heading_line1",
+			"type": "text",
+			"default_value": "Questions, answered",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2svc_faq_heading_line2",
+			"label": "Heading — line 2",
+			"name": "faq_heading_line2",
+			"type": "text",
+			"default_value": "without the runaround.",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2svc_faq_items",
+			"label": "FAQ items",
+			"name": "faq_items",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add question",
+			"sub_fields": [
+				{
+					"key": "field_sbc2svc_faq_open_default",
+					"label": "Open by default",
+					"name": "open_by_default",
+					"type": "true_false",
+					"ui": 1,
+					"wrapper": {
+						"width": "20"
+					}
+				},
+				{
+					"key": "field_sbc2svc_faq_question",
+					"label": "Question",
+					"name": "question",
+					"type": "text",
+					"wrapper": {
+						"width": "80"
+					}
+				},
+				{
+					"key": "field_sbc2svc_faq_answer",
+					"label": "Answer",
+					"name": "answer",
+					"type": "textarea",
+					"rows": 3
+				}
+			]
+		},
+		{
+			"key": "field_sbc2svc_tab_cta",
+			"label": "CTA Band",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2svc_cta_heading",
+			"label": "Heading",
+			"name": "cta_heading",
+			"type": "text",
+			"default_value": "Not sure which line you need?"
+		},
+		{
+			"key": "field_sbc2svc_cta_body",
+			"label": "Body",
+			"name": "cta_body",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "Tell us what you want people to do on your site. We’ll help you choose a starting point."
+		},
+		{
+			"key": "field_sbc2svc_cta_button_label",
+			"label": "Button label",
+			"name": "cta_button_label",
+			"type": "text",
+			"default_value": "Start a project",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2svc_cta_button_url",
+			"label": "Button URL",
+			"name": "cta_button_url",
+			"type": "text",
+			"instructions": "Defaults to the homepage contact section if left blank.",
+			"wrapper": {
+				"width": "50"
+			}
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "page-services.php"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Services page (page-services.php) content — hero, flagship strategy band, the 9-line service catalog accordion, 3 engagement models, FAQ, and CTA band.",
+	"show_in_rest": 0
+}

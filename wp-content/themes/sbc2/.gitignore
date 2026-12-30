@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+assets/dist/svg/example/
+*.log
+
+DEV-README.md

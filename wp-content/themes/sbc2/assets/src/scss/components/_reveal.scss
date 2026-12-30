@@ -1,0 +1,23 @@
+// ============================================================
+// Struggle Bus Creative — scroll-reveal utility
+// Ported verbatim from sbc.css. Driven by an IntersectionObserver
+// in assets/src/js/sbc.js, which adds `.is-ready` to <body> once JS
+// is up and `.is-in` to each `.reveal` element as it enters view.
+// The `body.anim-done` fail-safe snaps everything visible if the
+// entrance transition stalls for any reason (slow connection, JS
+// error) — never ship a page that depends on JS to become readable.
+// ============================================================
+
+.reveal { opacity: 0; transform: translateY(28px); }
+.is-ready .reveal { transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+.reveal.is-in { opacity: 1; transform: none; }
+html[data-motion="off"] .reveal { opacity: 1; transform: none; transition: none; }
+
+// fail-safe: if entrance transitions stall, snap everything visible
+body.anim-done .hero__title .line > span,
+body.anim-done .reveal,
+body.anim-done .stop { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+.reveal[data-delay="1"] { transition-delay: calc(80ms * var(--motion)); }
+.reveal[data-delay="2"] { transition-delay: calc(160ms * var(--motion)); }
+.reveal[data-delay="3"] { transition-delay: calc(240ms * var(--motion)); }

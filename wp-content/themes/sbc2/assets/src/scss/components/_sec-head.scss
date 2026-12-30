@@ -1,0 +1,10 @@
+// ============================================================
+// Struggle Bus Creative — generic two-up section heading
+// Ported verbatim from pages.css.
+// ============================================================
+
+.sec-head {
+	display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-8);
+	flex-wrap: wrap; margin-bottom: var(--space-10);
+}
+.sec-head .lede { margin: 0; max-width: 40ch; }

@@ -1,0 +1,16 @@
+// ============================================================
+// Struggle Bus Creative — breadcrumb trail
+// Ported verbatim from pages.css. Markup target:
+// template-parts/breadcrumbs.php (custom, since this isn't a
+// block theme — no need for a breadcrumbs block/plugin; a small
+// PHP helper walking the page/post ancestry is enough).
+// ============================================================
+
+.crumbs {
+	display: flex; align-items: center; gap: 8px; font-family: var(--font-mono);
+	font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-subtle);
+	margin-bottom: var(--space-6);
+}
+.crumbs a { color: var(--color-text-muted); }
+.crumbs a:hover { color: var(--color-text); }
+.crumbs svg { width: 12px; height: 12px; opacity: .55; flex: none; }

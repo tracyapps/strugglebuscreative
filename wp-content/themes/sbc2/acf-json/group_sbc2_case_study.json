@@ -1,0 +1,394 @@
+{
+	"key": "group_sbc2cs_root",
+	"title": "Case Study Content",
+	"fields": [
+		{
+			"key": "field_sbc2cs_tab_hero",
+			"label": "Hero",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2cs_hero_eyebrow",
+			"label": "Eyebrow",
+			"name": "hero_eyebrow",
+			"type": "text",
+			"instructions": "e.g. “Brand · Strategy”. The H1 itself is the post title — no separate ACF field, since the title is also what work-card.php and wp-admin already use (core WP, not duplicated content).",
+			"default_value": "Brand · Strategy",
+			"wrapper": { "width": "50" }
+		},
+		{
+			"key": "field_sbc2cs_client_name",
+			"label": "Client name",
+			"name": "client_name",
+			"type": "text",
+			"default_value": "Northside Community Org",
+			"wrapper": { "width": "50" }
+		},
+		{
+			"key": "field_sbc2cs_client_subtitle",
+			"label": "Client subtitle",
+			"name": "client_subtitle",
+			"type": "text",
+			"instructions": "e.g. “Local nonprofit · Placeholder client”",
+			"default_value": "Local nonprofit · Placeholder client",
+			"wrapper": { "width": "50" }
+		},
+		{
+			"key": "field_sbc2cs_client_avatar",
+			"label": "Avatar initial",
+			"name": "client_avatar_initial",
+			"type": "text",
+			"maxlength": 2,
+			"instructions": "1–2 letters shown in the round avatar badge next to the client name (cs-hero__client .avatar).",
+			"default_value": "N",
+			"wrapper": { "width": "25" }
+		},
+		{
+			"key": "field_sbc2cs_hero_cover_note",
+			"label": "Cover image",
+			"name": "",
+			"type": "message",
+			"message": "The hero cover image and the work-archive card thumbnail are the same image — set it once as this post's Featured Image. No separate ACF image field on purpose (DEV-README.md, Task #9): one upload, two crops (sbc2-case-cover 16:8 here, sbc2-work-card 16:11 on /work/).",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+
+		{
+			"key": "field_sbc2cs_tab_meta",
+			"label": "Meta",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2cs_meta_note",
+			"label": "Services chip",
+			"name": "",
+			"type": "message",
+			"message": "The “Services” chip list reads this post's Service Tags (core WP taxonomy, same as the /work/ filters) — assign them in the box on this screen, not here.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_sbc2cs_meta_timeline",
+			"label": "Timeline",
+			"name": "meta_timeline",
+			"type": "text",
+			"default_value": "8 weeks",
+			"wrapper": { "width": "33" }
+		},
+		{
+			"key": "field_sbc2cs_meta_seat",
+			"label": "Our seat",
+			"name": "meta_seat",
+			"type": "text",
+			"default_value": "Strategy, identity, build",
+			"wrapper": { "width": "33" }
+		},
+		{
+			"key": "field_sbc2cs_meta_keys",
+			"label": "The keys",
+			"name": "meta_keys",
+			"type": "text",
+			"default_value": "Brand kit + CMS + training",
+			"wrapper": { "width": "34" }
+		},
+
+		{
+			"key": "field_sbc2cs_tab_body",
+			"label": "Body",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2cs_body",
+			"label": "Narrative sections",
+			"name": "body",
+			"type": "flexible_content",
+			"instructions": "The case-study narrative, in reading order. The hand-off's cs-body is a fixed sequence of these same section types (text block, pull quote, phases stepper, figure image) — flexible content lets an editor reorder/repeat/omit them per case study instead of the markup being hardcoded to exactly one struggle/route/phases/figure each, which is the one part of the static prototype that wouldn't hold up across more than one real project.",
+			"button_label": "Add section",
+			"min": 1,
+			"layouts": {
+				"layout_sbc2cs_block": {
+					"key": "layout_sbc2cs_block",
+					"name": "block",
+					"label": "Text block",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_sbc2cs_block_eyebrow",
+							"label": "Eyebrow",
+							"name": "eyebrow",
+							"type": "text",
+							"wrapper": { "width": "50" }
+						},
+						{
+							"key": "field_sbc2cs_block_heading",
+							"label": "Heading",
+							"name": "heading",
+							"type": "text",
+							"wrapper": { "width": "50" }
+						},
+						{
+							"key": "field_sbc2cs_block_paragraphs",
+							"label": "Paragraphs",
+							"name": "paragraphs",
+							"type": "repeater",
+							"layout": "table",
+							"button_label": "Add paragraph",
+							"sub_fields": [
+								{
+									"key": "field_sbc2cs_block_para_text",
+									"label": "Text",
+									"name": "text",
+									"type": "textarea",
+									"rows": 3,
+									"wrapper": { "width": "80" }
+								},
+								{
+									"key": "field_sbc2cs_block_para_muted",
+									"label": "Muted",
+									"name": "muted",
+									"type": "true_false",
+									"ui": 1,
+									"instructions": "p.muted — the lighter-coloured paragraph style used for the “The struggle” section in the hand-off.",
+									"wrapper": { "width": "20" }
+								}
+							]
+						}
+					]
+				},
+				"layout_sbc2cs_pull": {
+					"key": "layout_sbc2cs_pull",
+					"name": "pull",
+					"label": "Pull quote",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_sbc2cs_pull_quote",
+							"label": "Quote",
+							"name": "quote",
+							"type": "textarea",
+							"rows": 2,
+							"instructions": "Quotation marks are added automatically by the template — type the quote without them."
+						}
+					]
+				},
+				"layout_sbc2cs_phases": {
+					"key": "layout_sbc2cs_phases",
+					"name": "phases",
+					"label": "Phases stepper",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_sbc2cs_phases_eyebrow",
+							"label": "Eyebrow",
+							"name": "eyebrow",
+							"type": "text",
+							"wrapper": { "width": "50" }
+						},
+						{
+							"key": "field_sbc2cs_phases_heading",
+							"label": "Heading",
+							"name": "heading",
+							"type": "text",
+							"wrapper": { "width": "50" }
+						},
+						{
+							"key": "field_sbc2cs_phases_items",
+							"label": "Stops",
+							"name": "items",
+							"type": "repeater",
+							"layout": "block",
+							"button_label": "Add stop",
+							"sub_fields": [
+								{
+									"key": "field_sbc2cs_phase_step",
+									"label": "Step label",
+									"name": "step_label",
+									"type": "text",
+									"instructions": "e.g. “Stop 01 · All aboard”",
+									"wrapper": { "width": "40" }
+								},
+								{
+									"key": "field_sbc2cs_phase_title",
+									"label": "Title",
+									"name": "title",
+									"type": "text",
+									"wrapper": { "width": "60" }
+								},
+								{
+									"key": "field_sbc2cs_phase_body",
+									"label": "Body",
+									"name": "body",
+									"type": "textarea",
+									"rows": 2
+								}
+							]
+						}
+					]
+				},
+				"layout_sbc2cs_figure": {
+					"key": "layout_sbc2cs_figure",
+					"name": "figure",
+					"label": "Figure image(s)",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_sbc2cs_figure_variant",
+							"label": "Layout",
+							"name": "variant",
+							"type": "select",
+							"choices": {
+								"single": "Single image",
+								"pair": "Image pair"
+							},
+							"default_value": "single",
+							"allow_null": 0,
+							"ui": 1,
+							"return_format": "value",
+							"wrapper": { "width": "30" }
+						},
+						{
+							"key": "field_sbc2cs_figure_image_1",
+							"label": "Image",
+							"name": "image_1",
+							"type": "image",
+							"return_format": "array",
+							"preview_size": "medium",
+							"wrapper": { "width": "35" }
+						},
+						{
+							"key": "field_sbc2cs_figure_image_2",
+							"label": "Second image",
+							"name": "image_2",
+							"type": "image",
+							"return_format": "array",
+							"preview_size": "medium",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_sbc2cs_figure_variant",
+										"operator": "==",
+										"value": "pair"
+									}
+								]
+							],
+							"wrapper": { "width": "35" }
+						},
+						{
+							"key": "field_sbc2cs_figure_caption",
+							"label": "Caption",
+							"name": "caption",
+							"type": "text",
+							"instructions": "Optional. The hand-off only ever captions single figures, never pairs, so this is hidden for the image-pair layout.",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_sbc2cs_figure_variant",
+										"operator": "==",
+										"value": "single"
+									}
+								]
+							]
+						}
+					]
+				}
+			}
+		},
+
+		{
+			"key": "field_sbc2cs_tab_results",
+			"label": "Results",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2cs_results_eyebrow",
+			"label": "Eyebrow",
+			"name": "results_eyebrow",
+			"type": "text",
+			"default_value": "Where it landed",
+			"wrapper": { "width": "50" }
+		},
+		{
+			"key": "field_sbc2cs_results_heading",
+			"label": "Heading",
+			"name": "results_heading",
+			"type": "text",
+			"default_value": "A small team that finally looks like one.",
+			"wrapper": { "width": "50" }
+		},
+		{
+			"key": "field_sbc2cs_results_items",
+			"label": "Result stats",
+			"name": "results_items",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add result",
+			"instructions": "Powers the same count-up JS as the homepage stats (data-count/data-prefix/data-suffix — Task #13).",
+			"sub_fields": [
+				{
+					"key": "field_sbc2cs_result_count",
+					"label": "Count",
+					"name": "count",
+					"type": "number",
+					"wrapper": { "width": "20" }
+				},
+				{
+					"key": "field_sbc2cs_result_prefix",
+					"label": "Prefix",
+					"name": "prefix",
+					"type": "text",
+					"instructions": "e.g. “~”",
+					"wrapper": { "width": "20" }
+				},
+				{
+					"key": "field_sbc2cs_result_suffix",
+					"label": "Suffix",
+					"name": "suffix",
+					"type": "text",
+					"instructions": "e.g. “%” or “ hrs”",
+					"wrapper": { "width": "20" }
+				},
+				{
+					"key": "field_sbc2cs_result_label",
+					"label": "Label",
+					"name": "label",
+					"type": "text",
+					"wrapper": { "width": "40" }
+				}
+			]
+		},
+		{
+			"key": "field_sbc2cs_results_note",
+			"label": "Note",
+			"name": "results_note",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "Numbers are placeholders — swap in the real outcomes once a project wraps. Soft results count too: \"the team stopped dreading the flyer\" is a perfectly good headline."
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "case_study"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Case study detail (single-case_study.php) content — hero/client strip, meta facts, the cs-body narrative as flexible-content sections (text block / pull quote / phases stepper / figure image), and the results stat grid. Featured image doubles as both this page's cover and the /work/ archive card thumbnail; service_tags taxonomy (already on the post) supplies the Services chip list — neither is duplicated into ACF.",
+	"show_in_rest": 0
+}

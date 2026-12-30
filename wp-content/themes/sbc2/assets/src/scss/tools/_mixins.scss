@@ -1,0 +1,39 @@
+// ============================================================
+// Struggle Bus Creative — Sass tools
+// A small, deliberately short list of mixins. The ported page CSS
+// keeps its original verbatim `@media (max-width: …)` blocks for
+// safety (see DEV-README.md), but anything NEW written for this
+// theme should reach for these instead of repeating raw queries.
+// ============================================================
+
+// Max-width breakpoint, mirrors the breakpoints already in use
+// across the design handoff (520 / 560 / 620 / 720 / 760 / 820 /
+// 860 / 900 / 920 / 960px). Pass any value — it's just a guard rail.
+@mixin bp($max) {
+	@media (max-width: $max) {
+		@content;
+	}
+}
+
+// prefers-reduced-motion guard, used anywhere an animation/transition
+// needs an explicit "off" branch beyond the global --motion: 0 token.
+@mixin reduced-motion {
+	@media (prefers-reduced-motion: reduce) {
+		@content;
+	}
+}
+
+// Visually-hidden but screen-reader-accessible (skip links' sibling
+// utility, form hints, etc.) — not used by the ported CSS yet, kept
+// here as a ready-made a11y helper for new components.
+@mixin visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

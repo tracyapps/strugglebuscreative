@@ -1,0 +1,42 @@
+{
+	"key": "group_sbc2servicetags_root",
+	"title": "Service Tag Colour",
+	"fields": [
+		{
+			"key": "field_sbc2tag_color",
+			"label": "Tag colour",
+			"name": "tag_color",
+			"type": "select",
+			"instructions": "Which design-token swatch this tag's pill uses on the Work archive (template-parts/work/work-card.php). Matches the 5 .work-tag--* classes in assets/src/scss/pages/_work.scss — pick whichever reads best for this tag, there's no required mapping by name.",
+			"choices": {
+				"teal": "Teal",
+				"green": "Green",
+				"yellow": "Yellow",
+				"blue": "Blue",
+				"red": "Red"
+			},
+			"default_value": "teal",
+			"allow_null": 0,
+			"ui": 1,
+			"return_format": "value"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "taxonomy",
+				"operator": "==",
+				"value": "service_tags"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Adds a colour-swatch picker to each Service Tag term's edit screen, so editors choose the work-card pill colour per tag instead of it being hardcoded by tag name in PHP. Built for Task #8 — see inc/cpt.php's docblock on the service_tags taxonomy.",
+	"show_in_rest": 0
+}

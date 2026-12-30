@@ -1,0 +1,77 @@
+// ============================================================
+// Struggle Bus Creative — Work (case study index) signature section
+// Ported verbatim from pages.css. Markup target: archive-case_study.php.
+// .work-filter buttons filter by the service_tags taxonomy via JS
+// (toggling [hidden] on .work-card, no page reload). .work-tag--*
+// colour classes are keyed to the case study's assigned service_tags
+// term(s); the --tag-*-bg/-fg custom properties they reference live
+// in settings/_colors.scss. image-slot is a placeholder element
+// the design handoff uses for "drop a featured image here" —
+// in the theme this becomes get_the_post_thumbnail().
+// ============================================================
+
+.work-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space-10); }
+.work-filter button {
+	font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase;
+	background: transparent; border: 1.5px solid var(--color-border-strong); color: var(--color-text-muted);
+	padding: 9px 16px; border-radius: var(--radius-pill); cursor: pointer; transition: all var(--dur-fast) var(--ease-standard);
+}
+.work-filter button:hover { border-color: var(--color-text-muted); color: var(--color-text); }
+.work-filter button[aria-pressed="true"] { background: var(--route-accent); border-color: var(--route-accent); color: var(--sbc-ink); }
+
+.work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(24px, 4vw, 48px); }
+@media (max-width: 820px) { .work-grid { grid-template-columns: 1fr; } }
+.work-card {
+	display: flex; flex-direction: column; text-decoration: none; color: var(--color-text);
+	transition: opacity var(--dur-normal), transform var(--dur-normal);
+}
+.work-card[hidden] { display: none; }
+.work-card__media {
+	position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border);
+	background: var(--color-surface-sunken);
+}
+.work-card__media image-slot { width: 100%; aspect-ratio: 16 / 11; display: block; }
+// Real theme markup — get_the_post_thumbnail() (DEV-README.md, Task #8)
+// in place of the hand-off's <image-slot> placeholder element above.
+.work-card__media img { width: 100%; aspect-ratio: 16 / 11; display: block; object-fit: cover; }
+// Fallback for a case study with no featured image set yet — keeps the
+// card from showing a blank box while still visually flagging the gap.
+.work-card__media--placeholder {
+	aspect-ratio: 16 / 11; display: grid; place-items: center;
+	color: var(--color-text-muted); background: var(--color-surface-sunken);
+}
+.work-card__media--placeholder svg { width: 36px; height: 36px; }
+.work-card__num {
+	position: absolute; top: 14px; left: 14px; z-index: 2; font-family: var(--font-mono); font-size: 12px;
+	font-weight: 600; letter-spacing: .06em; background: var(--color-text); color: var(--color-bg); padding: 5px 11px;
+	border-radius: var(--radius-pill);
+}
+.work-card__body { padding-top: var(--space-5); }
+.work-card__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-3); }
+.work-tag {
+	font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 4px 10px;
+	border-radius: var(--radius-pill);
+}
+.work-tag--teal { background: var(--tag-teal-bg); color: var(--tag-teal-fg); }
+.work-tag--green { background: var(--tag-green-bg); color: var(--tag-green-fg); }
+.work-tag--yellow { background: var(--tag-yellow-bg); color: var(--tag-yellow-fg); }
+.work-tag--blue { background: var(--tag-blue-bg); color: var(--tag-blue-fg); }
+.work-tag--red { background: var(--tag-red-bg); color: var(--tag-red-fg); }
+.work-card h3 { font-size: clamp(22px, 2.6vw, 30px); margin: 0 0 var(--space-2); line-height: 1.08; }
+.work-card__sum { color: var(--color-text-muted); font-size: 16px; margin: 0; max-width: 46ch; }
+.work-card__go { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; margin-top: var(--space-4); }
+.work-card__go svg { width: 17px; height: 17px; transition: transform var(--dur-fast) var(--ease-out); }
+.work-card:hover .work-card__go svg { transform: translateX(4px); }
+.work-card:hover h3 { color: var(--color-link); }
+
+.work-empty {
+	grid-column: 1 / -1; border: 1.5px dashed var(--color-border-strong); border-radius: var(--radius-xl);
+	padding: clamp(40px, 6vw, 72px); text-align: center; background: var(--color-surface);
+}
+.work-empty .ico {
+	width: 64px; height: 64px; border-radius: 50%; background: var(--color-surface-sunken); color: var(--route-accent);
+	display: grid; place-items: center; margin: 0 auto var(--space-5);
+}
+.work-empty .ico svg { width: 30px; height: 30px; }
+.work-empty h3 { font-size: 26px; margin: 0 0 var(--space-3); }
+.work-empty p { color: var(--color-text-muted); margin: 0 auto; max-width: 44ch; }

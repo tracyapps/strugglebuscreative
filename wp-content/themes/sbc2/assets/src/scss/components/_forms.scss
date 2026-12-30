@@ -1,0 +1,71 @@
+// ============================================================
+// Struggle Bus Creative — shared form styling
+// Ported verbatim from sbc.css "forms" block. Shared by the
+// homepage contact form, the Drive-With-Us application form, and
+// any Formidable Forms Pro markup (see DEV-README.md → "Formidable
+// Forms styling" for the class-name mapping / form CSS-class
+// settings used to make Formidable output match these selectors).
+// ============================================================
+
+.field { display: block; margin-bottom: var(--space-5); }
+.field > label { display: block; font-weight: 600; font-size: 14.5px; margin-bottom: 8px; }
+.field .hint { font-weight: 400; color: var(--color-text-subtle); }
+
+.input, .textarea, .select {
+	width: 100%; font: inherit; color: var(--color-text); background: var(--color-surface);
+	border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-md);
+	padding: 14px 16px; transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.textarea { min-height: 130px; resize: vertical; }
+.input:focus, .textarea:focus, .select:focus {
+	outline: none; border-color: var(--route-accent); box-shadow: var(--shadow-focus);
+}
+.input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--color-danger-solid); }
+.field__error {
+	color: var(--color-danger); font-size: 13px; margin-top: 6px; min-height: 0;
+	display: flex; align-items: center; gap: 6px;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+
+// chip-select (e.g. "struggles" multi-select on the contact form)
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip-toggle { position: relative; }
+.chip-toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.chip-toggle span {
+	display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+	padding: 10px 16px; border-radius: var(--radius-pill); border: 1.5px solid var(--color-border-strong);
+	font-size: 14.5px; font-weight: 500; transition: all var(--dur-fast) var(--ease-standard); user-select: none;
+}
+.chip-toggle span::before {
+	content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-border-strong);
+	transition: background var(--dur-fast);
+}
+.chip-toggle:hover span { border-color: var(--color-text-muted); }
+.chip-toggle input:checked + span { background: var(--route-accent); border-color: var(--route-accent); color: var(--sbc-ink); }
+.chip-toggle input:checked + span::before { background: var(--sbc-ink); }
+.chip-toggle input:focus-visible + span { box-shadow: var(--shadow-focus); }
+
+// form card + success state
+.form-card {
+	background: var(--color-surface); border: 1px solid var(--color-border);
+	border-radius: var(--radius-xl); padding: clamp(24px, 4vw, 44px); box-shadow: var(--shadow-sm); position: relative;
+}
+.form-success { text-align: center; padding: var(--space-10) var(--space-6); }
+.form-success .badge {
+	width: 92px; height: 92px; border-radius: 50%; background: var(--color-success-bg);
+	color: var(--color-success); display: grid; place-items: center; margin: 0 auto var(--space-6);
+}
+.form-success .badge svg { width: 46px; height: 46px; }
+
+// progress meter on the driver application form
+.form-progress { display: flex; align-items: center; gap: 12px; margin-bottom: var(--space-6); }
+.form-progress__bar { flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--color-surface-sunken); overflow: hidden; }
+.form-progress__fill {
+	height: 100%; width: 0%; background: var(--route-accent); border-radius: inherit;
+	transition: width var(--dur-slow) var(--ease-out);
+}
+.form-progress__label {
+	font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--color-text-muted);
+	letter-spacing: .08em; white-space: nowrap;
+}

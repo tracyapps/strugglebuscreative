@@ -1,0 +1,455 @@
+{
+	"key": "group_sbc2drive_root",
+	"title": "Drive With Us Page Content",
+	"fields": [
+		{
+			"key": "field_sbc2drive_tab_hero",
+			"label": "Page Hero",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2drive_hero_eyebrow",
+			"label": "Eyebrow",
+			"name": "hero_eyebrow",
+			"type": "text",
+			"default_value": "Careers · Freelance collaborators",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2drive_hero_heading_line1",
+			"label": "Heading — line 1",
+			"name": "hero_heading_line1",
+			"type": "text",
+			"default_value": "Come drive",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2drive_hero_heading_line2",
+			"label": "Heading — line 2",
+			"name": "hero_heading_line2",
+			"type": "text",
+			"default_value": "with us.",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2drive_hero_lede",
+			"label": "Lede",
+			"name": "hero_lede",
+			"type": "textarea",
+			"rows": 3,
+			"default_value": "We call our creative collaborators drivers. When a project could use your particular skills, we’ll talk through the work, budget and timing together. This is an invitation to introduce yourself for future projects."
+		},
+		{
+			"key": "field_sbc2drive_hero_cta_label",
+			"label": "Primary button label",
+			"name": "hero_cta_label",
+			"type": "text",
+			"default_value": "Introduce yourself",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2drive_hero_cta_anchor",
+			"label": "Primary button anchor",
+			"name": "hero_cta_anchor",
+			"type": "text",
+			"default_value": "#apply",
+			"instructions": "On-page anchor (or full URL) — same convention as Services' hero secondary link.",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2drive_hero_secondary_label",
+			"label": "Secondary button label",
+			"name": "hero_secondary_label",
+			"type": "text",
+			"default_value": "Explore specialties",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2drive_hero_secondary_anchor",
+			"label": "Secondary button anchor",
+			"name": "hero_secondary_anchor",
+			"type": "text",
+			"default_value": "#seats",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2drive_hero_stats",
+			"label": "Hero facts",
+			"name": "hero_stats",
+			"type": "repeater",
+			"layout": "table",
+			"button_label": "Add fact",
+			"sub_fields": [
+				{
+					"key": "field_sbc2drive_hero_stat_value",
+					"label": "Value",
+					"name": "stat_value",
+					"type": "text",
+					"wrapper": {
+						"width": "30"
+					}
+				},
+				{
+					"key": "field_sbc2drive_hero_stat_label",
+					"label": "Label",
+					"name": "stat_label",
+					"type": "text",
+					"wrapper": {
+						"width": "70"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2drive_tab_perks",
+			"label": "Why Drive",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2drive_perks_eyebrow",
+			"label": "Eyebrow",
+			"name": "perks_eyebrow",
+			"type": "text",
+			"default_value": "Why this bus",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2drive_perks_heading_line1",
+			"label": "Heading — line 1",
+			"name": "perks_heading_line1",
+			"type": "text",
+			"default_value": "The good parts of",
+			"wrapper": {
+				"width": "33"
+			}
+		},
+		{
+			"key": "field_sbc2drive_perks_heading_line2",
+			"label": "Heading — line 2",
+			"name": "perks_heading_line2",
+			"type": "text",
+			"default_value": "freelance, minus the parts",
+			"wrapper": {
+				"width": "33"
+			}
+		},
+		{
+			"key": "field_sbc2drive_perks_heading_line3",
+			"label": "Heading — line 3",
+			"name": "perks_heading_line3",
+			"type": "text",
+			"default_value": "that wear you down.",
+			"wrapper": {
+				"width": "34"
+			}
+		},
+		{
+			"key": "field_sbc2drive_perks_lede",
+			"label": "Lede",
+			"name": "perks_lede",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "You're great at the craft. We're great at the unglamorous scaffolding around it — so the work stays the work."
+		},
+		{
+			"key": "field_sbc2drive_perks_items",
+			"label": "Perks",
+			"name": "perks_items",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add perk",
+			"sub_fields": [
+				{
+					"key": "field_sbc2drive_perk_icon",
+					"label": "Icon",
+					"name": "icon",
+					"type": "select",
+					"choices": {
+						"drive-leads": "Inbox (we chase the leads)",
+						"drive-fit": "Target (pick what fits)",
+						"drive-rates": "Dollar sign (fair rates)",
+						"drive-crew": "People (a crew, not a job board)"
+					},
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2drive_perk_heading",
+					"label": "Heading",
+					"name": "heading",
+					"type": "text",
+					"wrapper": {
+						"width": "35"
+					}
+				},
+				{
+					"key": "field_sbc2drive_perk_body",
+					"label": "Body",
+					"name": "body",
+					"type": "textarea",
+					"rows": 3,
+					"wrapper": {
+						"width": "40"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2drive_tab_seats",
+			"label": "Open Seats",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2drive_seats_eyebrow",
+			"label": "Eyebrow",
+			"name": "seats_eyebrow",
+			"type": "text",
+			"default_value": "Our network",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2drive_seats_heading",
+			"label": "Heading",
+			"name": "seats_heading",
+			"type": "text",
+			"default_value": "Who we work with.",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2drive_seats_lede",
+			"label": "Lede",
+			"name": "seats_lede",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "These are examples of people we team up with. If you work in another creative field, we’d love to hear about it too."
+		},
+		{
+			"key": "field_sbc2drive_seats_board_label",
+			"label": "Board label",
+			"name": "seats_board_label",
+			"type": "text",
+			"default_value": "Creative specialties",
+			"instructions": "The \"X seats open\" count badge is derived automatically from the number of rows below — no separate field to keep in sync.",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2drive_seats_items",
+			"label": "Seats",
+			"name": "seats_items",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add seat",
+			"instructions": "Every seat row links to the application form below (#apply) — no per-row URL field needed.",
+			"sub_fields": [
+				{
+					"key": "field_sbc2drive_seat_role",
+					"label": "Role",
+					"name": "role",
+					"type": "text",
+					"wrapper": {
+						"width": "30"
+					}
+				},
+				{
+					"key": "field_sbc2drive_seat_desc",
+					"label": "One-line description",
+					"name": "description",
+					"type": "text",
+					"wrapper": {
+						"width": "40"
+					}
+				},
+				{
+					"key": "field_sbc2drive_seat_location",
+					"label": "Location label",
+					"name": "location_label",
+					"type": "text",
+					"default_value": "Remote",
+					"wrapper": {
+						"width": "15"
+					}
+				},
+				{
+					"key": "field_sbc2drive_seat_type",
+					"label": "Type label",
+					"name": "type_label",
+					"type": "text",
+					"instructions": "e.g. Project, Contract, Ride-along.",
+					"wrapper": {
+						"width": "15"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2drive_tab_apply",
+			"label": "Apply",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2drive_apply_eyebrow",
+			"label": "Eyebrow",
+			"name": "apply_eyebrow",
+			"type": "text",
+			"default_value": "Say hello",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2drive_apply_heading_line1",
+			"label": "Heading — line 1",
+			"name": "apply_heading_line1",
+			"type": "text",
+			"default_value": "Tell us what you make.",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2drive_apply_heading_line2",
+			"label": "Heading — line 2",
+			"name": "apply_heading_line2",
+			"type": "text",
+			"default_value": "We'll take it from there.",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2drive_apply_lede",
+			"label": "Lede",
+			"name": "apply_lede",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "A few lines about your work and a portfolio link are plenty. We’ll be in touch if a project looks like a good fit."
+		},
+		{
+			"key": "field_sbc2drive_apply_points",
+			"label": "Reassurance points",
+			"name": "apply_points",
+			"type": "repeater",
+			"layout": "table",
+			"button_label": "Add point",
+			"instructions": "Each row renders with the same checkmark icon (hand-off uses one icon for all three) — no per-row icon field needed.",
+			"sub_fields": [
+				{
+					"key": "field_sbc2drive_apply_point_heading",
+					"label": "Heading",
+					"name": "heading",
+					"type": "text",
+					"wrapper": {
+						"width": "30"
+					}
+				},
+				{
+					"key": "field_sbc2drive_apply_point_body",
+					"label": "Body",
+					"name": "body",
+					"type": "text",
+					"wrapper": {
+						"width": "70"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2drive_apply_form_shortcode",
+			"label": "Formidable form shortcode",
+			"name": "apply_form_shortcode",
+			"type": "text",
+			"instructions": "Paste the Formidable Forms shortcode for the driver-application form here once it's built (Task #11), e.g. [formidable id=3]. Until filled in, the template shows a clearly-marked placeholder instead of a broken form. Same pattern as the homepage contact section's \"Formidable form shortcode\" field."
+		},
+		{
+			"key": "field_sbc2drive_tab_cta",
+			"label": "CTA Band",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2drive_cta_heading",
+			"label": "Heading",
+			"name": "cta_heading",
+			"type": "text",
+			"default_value": "Not sure you're a fit? Grab a seat anyway."
+		},
+		{
+			"key": "field_sbc2drive_cta_body",
+			"label": "Body",
+			"name": "cta_body",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "The worst case is a friendly \"not right now.\" The best case is the start of work you actually enjoy, with people who've got your back."
+		},
+		{
+			"key": "field_sbc2drive_cta_button_label",
+			"label": "Button label",
+			"name": "cta_button_label",
+			"type": "text",
+			"default_value": "Grab a seat",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2drive_cta_button_anchor",
+			"label": "Button anchor",
+			"name": "cta_button_anchor",
+			"type": "text",
+			"default_value": "#apply",
+			"wrapper": {
+				"width": "50"
+			}
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "page-drive.php"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Drive With Us page (page-drive.php) content — hero, why-drive perks, open seats board, application form intro + Formidable shortcode, and CTA band.",
+	"show_in_rest": 0
+}

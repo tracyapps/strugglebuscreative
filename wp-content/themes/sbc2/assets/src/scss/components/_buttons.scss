@@ -1,0 +1,33 @@
+// ============================================================
+// Struggle Bus Creative — buttons
+// Ported verbatim from sbc.css. .magnetic is the wrapper used by
+// the (optional) magnetic-button hover JS in assets/src/js/sbc.js.
+// ============================================================
+
+.btn {
+	--btn-bg: var(--color-text); --btn-fg: var(--color-bg);
+	display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+	font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1;
+	padding: 15px 24px; border-radius: var(--radius-pill); border: 2px solid transparent;
+	background: var(--btn-bg); color: var(--btn-fg); cursor: pointer;
+	text-decoration: none; white-space: nowrap; position: relative;
+	transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-out);
+	will-change: transform;
+}
+.btn:hover { text-decoration: none; transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn svg { width: 18px; height: 18px; }
+
+.btn--primary { --btn-bg: var(--route-accent); --btn-fg: var(--sbc-ink); box-shadow: var(--shadow-sm); }
+.btn--primary:hover { --btn-bg: var(--color-primary-hover); box-shadow: var(--shadow-md); }
+
+.btn--ghost { --btn-bg: transparent; --btn-fg: var(--color-text); border-color: var(--color-border-strong); }
+.btn--ghost:hover { --btn-bg: var(--color-surface-sunken); }
+
+.btn--on-dark { --btn-bg: transparent; --btn-fg: var(--sbc-paper); border-color: rgba(255, 249, 237, .4); }
+.btn--on-dark:hover { --btn-bg: rgba(255, 249, 237, .08); }
+
+.btn--lg { padding: 18px 30px; font-size: 17px; }
+
+// magnetic wrapper keeps layout stable while inner element translates
+.magnetic { display: inline-flex; }

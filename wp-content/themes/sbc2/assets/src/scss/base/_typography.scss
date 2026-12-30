@@ -1,0 +1,53 @@
+// ============================================================
+// Struggle Bus Creative — base typographic elements
+// Ported verbatim from tokens/base.css. These are bare-element
+// defaults (no classes) so raw post/page content already looks
+// on-brand without any extra markup. Page-level display type
+// (.display-xl, .lede, etc.) lives in components/_display-type.scss.
+// ============================================================
+
+h1, h2, h3, h4 {
+	font-family: var(--font-display);
+	font-weight: var(--weight-regular);
+	line-height: var(--leading-tight);
+	letter-spacing: var(--tracking-tight);
+	color: var(--color-text);
+	margin: 0 0 var(--space-4);
+	text-wrap: balance;
+}
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+
+h5, h6 {
+	font-family: var(--font-sans);
+	font-weight: var(--weight-semibold);
+	line-height: var(--leading-snug);
+	margin: 0 0 var(--space-3);
+}
+h5 { font-size: var(--text-lg); }
+h6 {
+	font-size: var(--text-sm);
+	text-transform: uppercase;
+	letter-spacing: var(--tracking-caps);
+	color: var(--color-text-muted);
+}
+
+p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+
+a {
+	color: var(--color-link);
+	text-decoration: none;
+	transition: color var(--dur-fast) var(--ease-standard);
+}
+a:hover { color: var(--color-link-hover); text-decoration: underline; }
+
+small { font-size: var(--text-sm); }
+code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.92em; }
+
+hr {
+	border: none;
+	border-top: var(--border-width) solid var(--color-border);
+	margin: var(--space-6) 0;
+}

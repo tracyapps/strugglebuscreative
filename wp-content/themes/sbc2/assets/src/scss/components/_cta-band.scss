@@ -1,0 +1,22 @@
+// ============================================================
+// Struggle Bus Creative — CTA band (shared closer)
+// Ported verbatim from pages.css. Built as an ACF flexible-content
+// layout option so it can be dropped onto the end of any page.
+// ============================================================
+
+.cta-band {
+	background: var(--color-text); color: var(--color-bg); border-radius: var(--radius-xl);
+	padding: clamp(40px, 6vw, 80px); text-align: center; position: relative; overflow: hidden;
+}
+.cta-band__route {
+	position: absolute; left: 0; right: 0; top: 0; height: 2px; opacity: .4;
+	background: repeating-linear-gradient(90deg, var(--route-accent) 0 14px, transparent 14px 26px);
+}
+.cta-band h2 {
+	font-family: var(--font-display); color: var(--color-bg); font-size: clamp(28px, 4.2vw, 52px);
+	line-height: 1.04; margin: 0 auto var(--space-5); max-width: 20ch;
+}
+.cta-band p {
+	color: color-mix(in oklab, var(--color-bg) 80%, transparent); font-size: 18px;
+	margin: 0 auto var(--space-8); max-width: 50ch;
+}

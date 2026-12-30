@@ -1,0 +1,27 @@
+// ============================================================
+// Struggle Bus Creative — motion intensity + route-accent tokens
+// Ported verbatim from sbc.css's top-of-file :root block. These
+// drive every transit-themed animation (bus drive, marquee, pulse
+// dot, reveal-on-scroll) via the single --motion custom property,
+// which prefers-reduced-motion and the (dev-only) Tweaks panel
+// both write to.
+// ============================================================
+
+:root {
+	--motion: 0.7; // 0 = off, 1 = full, scaled by tweak
+	--route-accent: var(--sbc-yellow);
+	--route-accent-press: var(--color-primary-press);
+	--container: 1200px;
+	--gutter: clamp(20px, 5vw, 64px);
+	--section-pad: clamp(64px, 9vw, 140px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root { --motion: 0; }
+}
+
+// explicit user override via tweak wins (set on <html data-motion="off">)
+html[data-motion="off"] { --motion: 0; }
+
+html { scroll-behavior: smooth; }
+html[data-motion="off"] { scroll-behavior: auto; }

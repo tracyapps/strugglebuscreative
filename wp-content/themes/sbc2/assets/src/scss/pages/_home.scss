@@ -1,0 +1,955 @@
+// ============================================================
+// Struggle Bus Creative — homepage-only sections
+// Ported verbatim from sbc.css. Markup target: front-page.php,
+// each section below as a template-part (template-parts/home/*.php)
+// so individual sections stay editable as ACF flexible-content
+// layouts per the "convert fun design elements into blocks/fields"
+// requirement. Shared structural pieces (buttons, forms, reveal)
+// live in components/ — this file is strictly the homepage's own
+// signature sections: hero, departure board, services tilt-cards,
+// the route centerpiece, drivers teaser, care strip, contact wrap.
+// ============================================================
+
+// ---------- HERO ----------
+.hero {
+	padding-top: clamp(48px, 7vw, 96px);
+	padding-bottom: clamp(40px, 6vw, 80px);
+	position: relative;
+	overflow: clip;
+}
+
+.hero__inner {
+	position: relative;
+	z-index: 2;
+}
+
+// .hero__board-row: new wrapper (not in the static hand-off) so the
+// accent/motion controls below can sit right-aligned on the same row as
+// "Now boarding" without changing .hero__board's own intrinsic-width
+// (inline-flex) sizing or look. margin-bottom lives here now instead of
+// on .hero__board itself, since the row — not the pill — is what needs
+// to clear the H1 below.
+.hero__board-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	margin-bottom: var(--space-6);
+}
+
+.hero__board {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 8px 8px 16px;
+	border-radius: var(--radius-pill);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	box-shadow: var(--shadow-xs);
+}
+
+.hero__board .dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--sbc-green-accent);
+	box-shadow: 0 0 0 0 color-mix(in oklab, var(--sbc-green-accent) 60%, transparent);
+	animation: pulse 2.4s var(--ease-out) infinite;
+	animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero__board .dot {
+		animation: none;
+	}
+}
+
+.hero__board .pill {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .08em;
+	background: var(--color-text);
+	color: var(--color-bg);
+	padding: 5px 12px;
+	border-radius: var(--radius-pill);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.hero__board > span:last-child {
+	white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+	.hero__board > span:last-child {
+		display: none;
+	}
+}
+
+// .board-controls: accent-color swatches (left) + motion pause/play
+// (right), in that order per the requested layout — "to the left, the
+// small color dots ... and a pause button" — right-aligned within
+// .hero__board-row. New for this feature; its only prior art is the
+// dev-only theme/tweaks.js panel (see hero.php's header comment +
+// DEV-README.md for how this binary control differs from that 3-state one).
+.board-controls {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.board-controls__swatches {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.swatch {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	flex: none;
+	background: var(--swatch-color);
+	border: none;
+	cursor: pointer;
+	padding: 0;
+	box-shadow: 0 0 0 1px var(--color-border);
+	transition: box-shadow var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+}
+
+.swatch:hover {
+	transform: translateY(-1px);
+}
+
+.swatch[aria-pressed="true"] {
+	box-shadow: 0 0 0 1px var(--color-bg), 0 0 0 var(--border-width-strong) var(--swatch-color);
+}
+
+// .motion-toggle reuses .icon-btn's sizing/hover/border (_header.scss) —
+// only the pause/play icon-swap is new, same data-attribute-driven
+// contract as .theme-toggle's sun/moon pair.
+.motion-toggle .ic-play {
+	display: none;
+}
+
+html[data-motion="off"] .motion-toggle .ic-play {
+	display: block;
+}
+
+html[data-motion="off"] .motion-toggle .ic-pause {
+	display: none;
+}
+
+@keyframes pulse {
+	0% {
+		box-shadow: 0 0 0 0 color-mix(in oklab, var(--sbc-green-accent) 55%, transparent);
+	}
+	70% {
+		box-shadow: 0 0 0 9px transparent;
+	}
+	100% {
+		box-shadow: 0 0 0 0 transparent;
+	}
+}
+.hero__title {
+	margin: 0 0 0.25em 0;
+
+	.line {
+		display: block;
+
+		> span {
+			display: block;
+			transform: translateY(110%);
+
+			.is-ready & {
+				transform: none;
+				transition: transform .9s var(--ease-out) calc(var(--i, 0) * 90ms * var(--motion));
+			}
+		}
+	}
+
+	em {
+		font-style: normal;
+		color: var(--route-accent);
+		position: relative;
+		white-space: nowrap;
+
+		.ulroute {
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0.08em;
+			height: 0.08em;
+			width: 100%;
+		}
+	}
+}
+
+
+.hero__lede {
+	margin-top: var(--space-7);
+}
+
+.hero__cta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin-top: var(--space-8);
+	align-items: center;
+}
+
+.hero__meta {
+	display: flex;
+	gap: var(--space-8);
+	flex-wrap: wrap;
+	margin-top: var(--space-10);
+	padding-top: var(--space-7);
+	//border-top: 1px solid var(--color-border);
+
+	.stat b {
+		font-family: var(--font-display);
+		font-size: 32px;
+		display: block;
+		line-height: 1;
+
+		span {
+			font-size: 13.5px;
+			color: var(--color-text-muted);
+		}
+	}
+}
+
+
+// hero decorative route + bus
+.hero__route {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	overflow: clip;
+}
+
+.hero__busline {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 18%;
+	height: 2px;
+	background: repeating-linear-gradient(90deg, var(--route-accent) 0 16px, transparent 16px 30px);
+	opacity: .5;
+}
+
+.hero__bus {
+	position: absolute;
+	bottom: calc(18% - 14px);
+	left: -120px;
+	width: 96px;
+	color: var(--route-accent);
+	filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+
+	.is-ready & {
+		animation: busDrive calc(56s / max(var(--motion), .25)) linear infinite;
+	}
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+	.hero__bus {
+		display: none;
+	}
+}
+
+// Explicit user pause (the hero board's motion-toggle) wasn't actually
+// stopping this one — its only motion control was the calc(--motion)
+// duration stretch above, which slows busDrive to ~74s at --motion:0
+// but never hard-stops it like every other animated element on the
+// page does. Same html[data-motion="off"] hard-stop pattern as
+// .board-band__track / .route__bus / .stop / .reveal below.
+html[data-motion="off"] .hero__bus {
+	animation: none;
+}
+
+@keyframes busDrive {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(calc(200vw + 240px));
+	}
+}
+
+// ---------- DEPARTURE BOARD — "tell us your struggles" ticker ----------
+//
+// Manual-scrub addendum: overflow was hidden (clipped) with the
+// auto-scrolling animation as the only way to see every item. Now
+// overflow-x:auto so the row stays scrollable by trackpad/touch
+// natively, plus initBoardScrub() (sbc.js) adds plain mouse
+// click-and-drag, the one input mode overflow:auto doesn't give for
+// free. Scrollbar hidden cross-browser since this still reads as a
+// ticker, not a UI list — the cursor (grab/grabbing below) is the
+// affordance instead.
+.board-band {
+	background: var(--color-text);
+	color: var(--color-bg);
+	overflow-x: auto;
+	overflow-y: hidden;
+	touch-action: pan-x;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+	cursor: grab;
+	padding-block: 18px;
+	border-block: 2px solid var(--route-accent);
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	&.is-scrubbing {
+		cursor: grabbing;
+		user-select: none;
+	}
+}
+
+.board-band__track {
+	display: flex;
+	gap: 0;
+	width: max-content;
+	animation: marquee calc(38s / max(var(--motion), .25)) linear infinite;
+}
+
+// Paused both by hovering (desktop, pre-existing) and by actively
+// dragging (.is-scrubbing, set by initBoardScrub() — covers touch/pen,
+// which never trigger :hover) — either way, a visitor in control of
+// the scroll position shouldn't also be fighting the animation moving
+// it for them.
+.board-band:hover .board-band__track,
+.board-band.is-scrubbing .board-band__track {
+	animation-play-state: paused;
+}
+
+// Explicit pause via the hero board's motion-toggle: stop the
+// animation only. Previously this also forced flex-wrap + a centered
+// block layout, abandoning the ticker's single-row format entirely;
+// now it keeps the exact same overflowing single-row layout, just
+// motionless, so the manual-scrub interaction above behaves
+// identically whether motion is playing or paused.
+html[data-motion="off"] .board-band__track {
+	animation: none;
+}
+
+.board-band__item {
+	display: inline-flex;
+	align-items: center;
+	gap: 16px;
+	padding-inline: 28px;
+	font-family: var(--font-display);
+	font-size: clamp(20px, 2.6vw, 30px);
+	white-space: nowrap;
+}
+
+.board-band__item::after {
+	content: "●";
+	color: var(--route-accent);
+	font-size: 12px;
+}
+
+@keyframes marquee {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+// ---------- SERVICES — tilt cards ----------
+.services {
+}
+
+.services__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: var(--space-8);
+	flex-wrap: wrap;
+	margin-bottom: var(--space-12);
+}
+
+.svc-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--space-6);
+}
+
+@media (max-width: 920px) {
+	.svc-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.svc-card {
+	position: relative;
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-xl);
+	padding: var(--space-8);
+	overflow: hidden;
+	transform-style: preserve-3d;
+	transition: box-shadow var(--dur-normal) var(--ease-out), border-color var(--dur-normal);
+	text-decoration: none;
+	color: var(--color-text);
+	display: flex;
+	flex-direction: column;
+	min-height: 340px;
+}
+
+.svc-card:hover {
+	box-shadow: var(--shadow-lg);
+	border-color: var(--color-border-strong);
+	text-decoration: none;
+}
+
+.svc-card__num {
+	font-family: var(--font-mono);
+	font-size: 13px;
+	color: var(--color-text-subtle);
+	letter-spacing: .12em;
+}
+
+.svc-card__icon {
+	width: 56px;
+	height: 56px;
+	border-radius: var(--radius-md);
+	display: grid;
+	place-items: center;
+	background: var(--color-surface-sunken);
+	color: var(--route-accent);
+	margin: var(--space-5) 0 var(--space-6);
+	transform: translateZ(40px);
+}
+
+.svc-card__icon svg {
+	width: 30px;
+	height: 30px;
+}
+
+.svc-card h3 {
+	font-size: 27px;
+	margin-bottom: var(--space-3);
+	transform: translateZ(26px);
+}
+
+.svc-card p {
+	color: var(--color-text-muted);
+	margin: 0;
+	transform: translateZ(14px);
+}
+
+.svc-card__foot {
+	margin-top: auto;
+	padding-top: var(--space-6);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	color: var(--color-text);
+	transform: translateZ(20px);
+}
+
+.svc-card__foot svg {
+	width: 18px;
+	height: 18px;
+	transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.svc-card:hover .svc-card__foot svg {
+	transform: translateX(5px);
+}
+
+.svc-card__glow {
+	position: absolute;
+	width: 320px;
+	height: 320px;
+	border-radius: 50%;
+	pointer-events: none;
+	background: radial-gradient(circle, color-mix(in oklab, var(--route-accent) 26%, transparent), transparent 70%);
+	opacity: 0;
+	transition: opacity var(--dur-normal);
+	mix-blend-mode: normal;
+	left: var(--mx, 50%);
+	top: var(--my, 50%);
+	transform: translate(-50%, -50%);
+}
+
+.svc-card:hover .svc-card__glow {
+	opacity: calc(.9 * var(--motion));
+}
+
+// ---------- THE ROUTE (scrolling bus, sticky rail) — centerpiece ----------
+.route {
+	background: var(--sbc-blue);
+	color: var(--sbc-paper);
+	position: relative;
+	overflow: clip;
+	isolation: isolate;
+}
+
+.route::before {
+	// subtle terrain texture
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	opacity: .5;
+	background: radial-gradient(1200px 600px at 80% -10%, color-mix(in oklab, var(--sbc-teal) 50%, transparent), transparent 60%),
+	radial-gradient(900px 500px at -10% 110%, color-mix(in oklab, var(--sbc-green-dark) 70%, transparent), transparent 60%);
+}
+
+.route__intro {
+	padding-top: var(--section-pad);
+}
+
+.route__intro .eyebrow {
+	color: color-mix(in oklab, var(--sbc-paper) 70%, transparent);
+}
+
+.route__intro .eyebrow::before {
+	background: var(--route-accent);
+}
+
+.route__intro h2 {
+	color: var(--sbc-paper);
+}
+
+.route__intro .lede {
+	color: color-mix(in oklab, var(--sbc-paper) 78%, transparent);
+}
+
+.route__grid {
+	display: grid;
+	grid-template-columns: 96px 1fr;
+	gap: clamp(20px, 5vw, 72px);
+	padding-bottom: var(--section-pad);
+}
+
+// the sticky rail
+.route__rail {
+	position: relative;
+}
+
+.route__rail-sticky {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+}
+
+.route__line {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 4px;
+	transform: translateX(-50%);
+	background: color-mix(in oklab, var(--sbc-paper) 22%, transparent);
+	border-radius: 4px;
+}
+
+.route__line-fill {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 4px;
+	transform: translateX(-50%);
+	height: var(--progress, 0%);
+	background: var(--route-accent);
+	border-radius: 4px;
+	box-shadow: 0 0 16px color-mix(in oklab, var(--route-accent) 70%, transparent);
+}
+
+.route__bus {
+	position: absolute;
+	left: 50%;
+	top: 0;
+	width: 64px;
+	height: 64px;
+	transform: translate(-50%, calc(var(--bus-y, 0px)));
+	z-index: 3;
+	transition: transform .12s linear;
+}
+
+html[data-motion="off"] .route__bus {
+	transition: none;
+}
+
+.route__bus-glyph {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: var(--route-accent);
+	display: grid;
+	place-items: center;
+	color: var(--sbc-ink);
+	box-shadow: 0 8px 22px rgba(0, 0, 0, .45);
+	animation: busBob calc(2.6s / max(var(--motion), .4)) ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.route__bus-glyph {
+		animation: none;
+	}
+}
+
+@keyframes busBob {
+	0%, 100% {
+		transform: translateY(-2px) rotate(-1.5deg);
+	}
+	50% {
+		transform: translateY(2px) rotate(1.5deg);
+	}
+}
+
+.route__bus-glyph svg {
+	width: 34px;
+	height: 34px;
+}
+
+// stop nodes on the rail
+.route__nodes {
+	position: absolute;
+	inset: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 4px;
+}
+
+.route__node {
+	position: absolute;
+	left: 50%;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	background: var(--sbc-blue);
+	border: 3px solid color-mix(in oklab, var(--sbc-paper) 40%, transparent);
+	transition: border-color var(--dur-normal), background var(--dur-normal), box-shadow var(--dur-normal);
+}
+
+.route__node[data-done="true"] {
+	border-color: var(--route-accent);
+	background: var(--route-accent);
+}
+
+// clickable stop nav (left of rail on desktop becomes overlay buttons)
+.route__nav {
+	position: sticky;
+	top: 0;
+}
+
+// the content stops
+.route__stops {
+	display: grid;
+	gap: clamp(40px, 12vh, 120px);
+	padding-block: 30vh;
+}
+
+.stop {
+	min-height: 52vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	opacity: 0;
+	transform: translateY(40px);
+}
+
+.is-ready .stop {
+	transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+}
+
+.stop.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+html[data-motion="off"] .stop {
+	opacity: 1;
+	transform: none;
+	transition: none;
+}
+
+.stop__id {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-family: var(--font-mono);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--route-accent);
+	margin-bottom: var(--space-4);
+}
+
+.stop__id .chip {
+	background: color-mix(in oklab, var(--sbc-paper) 14%, transparent);
+	color: var(--sbc-paper);
+	padding: 4px 10px;
+	border-radius: var(--radius-pill);
+}
+
+.stop h3 {
+	color: var(--sbc-paper);
+	font-size: clamp(28px, 4vw, 50px);
+	margin-bottom: var(--space-4);
+}
+
+// DEVIATION (see template-parts/home/route.php header docblock, flag for
+// DEV-README.md Task #14): the static prototype inlines
+// style="font-style:normal;color:var(--route-accent)" on two stop-title
+// <em> words. ACF text fields shouldn't carry inline styles, so editors
+// wrap the word in <em class="is-accent"> instead and this class
+// supplies the identical look.
+.stop h3 em.is-accent {
+	font-style: normal;
+	color: var(--route-accent);
+}
+
+.stop p {
+	color: color-mix(in oklab, var(--sbc-paper) 82%, transparent);
+	font-size: clamp(17px, 1.7vw, 20px);
+	max-width: 50ch;
+	margin: 0;
+}
+
+.stop__aside {
+	margin-top: var(--space-6);
+	display: flex;
+	gap: var(--space-6);
+	flex-wrap: wrap;
+}
+
+.stop__aside .kv {
+	font-family: var(--font-mono);
+	font-size: 13px;
+	color: color-mix(in oklab, var(--sbc-paper) 70%, transparent);
+}
+
+.stop__aside .kv b {
+	display: block;
+	color: var(--sbc-paper);
+	font-family: var(--font-sans);
+	font-size: 15px;
+	font-weight: 600;
+	margin-top: 3px;
+}
+
+// jump nav row (mobile + a top-of-section quick legend)
+.route__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: var(--space-8);
+}
+
+.route__legend button {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: color-mix(in oklab, var(--sbc-paper) 78%, transparent);
+	background: transparent;
+	border: 1px solid color-mix(in oklab, var(--sbc-paper) 24%, transparent);
+	padding: 8px 14px;
+	border-radius: var(--radius-pill);
+	cursor: pointer;
+	transition: all var(--dur-fast) var(--ease-standard);
+}
+
+.route__legend button:hover {
+	border-color: var(--route-accent);
+	color: var(--sbc-paper);
+}
+
+.route__legend button[aria-current="true"] {
+	background: var(--route-accent);
+	color: var(--sbc-ink);
+	border-color: var(--route-accent);
+}
+
+@media (max-width: 760px) {
+	.route__grid {
+		grid-template-columns: 54px 1fr;
+		gap: 18px;
+	}
+	.route__bus {
+		width: 46px;
+		height: 46px;
+	}
+	.route__bus-glyph {
+		width: 46px;
+		height: 46px;
+	}
+	.route__bus-glyph svg {
+		width: 24px;
+		height: 24px;
+	}
+	.stop {
+		min-height: 40vh;
+	}
+}
+
+// ---------- DRIVERS teaser ----------
+.drivers {
+}
+
+.drivers__card {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--radius-xl);
+	background: var(--color-text);
+	color: var(--color-bg);
+	padding: clamp(36px, 6vw, 80px);
+	display: grid;
+	grid-template-columns: 1.2fr .8fr;
+	gap: var(--space-10);
+	align-items: center;
+}
+
+@media (max-width: 820px) {
+	.drivers__card {
+		grid-template-columns: 1fr;
+	}
+}
+
+.drivers__card h2 {
+	color: var(--color-bg);
+	font-size: clamp(30px, 4.4vw, 56px);
+}
+
+.drivers__card p {
+	color: color-mix(in oklab, var(--color-bg) 82%, transparent);
+	font-size: 19px;
+	max-width: 46ch;
+}
+
+.drivers__seats {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.seat {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 18px;
+	border-radius: var(--radius-md);
+	background: color-mix(in oklab, var(--color-bg) 8%, transparent);
+	border: 1px solid color-mix(in oklab, var(--color-bg) 16%, transparent);
+}
+
+.seat .ico {
+	width: 38px;
+	height: 38px;
+	border-radius: var(--radius-sm);
+	background: var(--route-accent);
+	color: var(--sbc-ink);
+	display: grid;
+	place-items: center;
+	flex: none;
+}
+
+.seat .ico svg {
+	width: 20px;
+	height: 20px;
+}
+
+.seat b {
+	color: var(--color-bg);
+	display: block;
+	font-size: 15px;
+}
+
+.seat span {
+	color: color-mix(in oklab, var(--color-bg) 70%, transparent);
+	font-size: 13.5px;
+}
+
+.drivers__route {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 2px;
+	opacity: .4;
+	background: repeating-linear-gradient(90deg, var(--route-accent) 0 14px, transparent 14px 26px);
+}
+
+// ---------- CARE / promise strip ----------
+.care__grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--space-6);
+	margin-top: var(--space-10);
+}
+
+@media (max-width: 920px) {
+	.care__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.care-card {
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	padding: var(--space-7);
+	background: var(--color-surface);
+}
+
+.care-card .ico {
+	width: 46px;
+	height: 46px;
+	border-radius: var(--radius-sm);
+	display: grid;
+	place-items: center;
+	background: var(--color-surface-sunken);
+	color: var(--color-accent);
+	margin-bottom: var(--space-5);
+}
+
+.care-card .ico svg {
+	width: 24px;
+	height: 24px;
+}
+
+.care-card h3 {
+	font-size: 22px;
+	margin-bottom: var(--space-2);
+}
+
+.care-card p {
+	color: var(--color-text-muted);
+	margin: 0;
+	font-size: 15.5px;
+}
+
+// ---------- CONTACT (wrapper only — .field/.input/etc. live in components/_forms.scss) ----------
+.contact {
+	background: var(--color-bg-subtle);
+}
+
+.contact__grid {
+	display: grid;
+	grid-template-columns: .85fr 1.15fr;
+	gap: clamp(32px, 6vw, 80px);
+	align-items: start;
+}
+
+@media (max-width: 900px) {
+	.contact__grid {
+		grid-template-columns: 1fr;
+	}
+}

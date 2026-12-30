@@ -1,0 +1,496 @@
+{
+	"key": "group_sbc2about_root",
+	"title": "About Page Content",
+	"fields": [
+		{
+			"key": "field_sbc2about_tab_hero",
+			"label": "Page Hero",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2about_hero_eyebrow",
+			"label": "Eyebrow",
+			"name": "hero_eyebrow",
+			"type": "text",
+			"default_value": "Who's driving",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_hero_heading_line1",
+			"label": "Heading — line 1",
+			"name": "hero_heading_line1",
+			"type": "text",
+			"default_value": "Meet Tracy",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2about_hero_heading_line2",
+			"label": "Heading — line 2",
+			"name": "hero_heading_line2",
+			"type": "text",
+			"default_value": "and Sue.",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2about_hero_lede",
+			"label": "Lede",
+			"name": "hero_lede",
+			"type": "textarea",
+			"rows": 3,
+			"default_value": "We’re the two people behind Struggle Bus Creative. We bring design, web development and marketing together for small teams who need an extra set of hands. You work directly with us, from the first messy idea to launch."
+		},
+		{
+			"key": "field_sbc2about_tab_manifesto",
+			"label": "Manifesto",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2about_manifesto_eyebrow",
+			"label": "Eyebrow",
+			"name": "manifesto_eyebrow",
+			"type": "text",
+			"default_value": "Our one promise",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_manifesto_text",
+			"label": "Statement",
+			"name": "manifesto_text",
+			"type": "textarea",
+			"rows": 2,
+			"instructions": "Rendered inside .manifesto__words — a runtime script splits this into per-word spans and fades them in on scroll (data-manifesto; see DEV-README.md, Task #13). Leave a trailing space before the accent word below picks up.",
+			"default_value": "We bring structure to creative chaos — without sanding off the "
+		},
+		{
+			"key": "field_sbc2about_manifesto_accent",
+			"label": "Accent word",
+			"name": "manifesto_accent",
+			"type": "text",
+			"instructions": "Rendered in <em>…</em> immediately after the statement above, followed by a literal period.",
+			"default_value": "humanity",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_tab_principles",
+			"label": "Principles",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2about_principles_eyebrow",
+			"label": "Eyebrow",
+			"name": "principles_eyebrow",
+			"type": "text",
+			"default_value": "How we drive",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_principles_heading_line1",
+			"label": "Heading — line 1",
+			"name": "principles_heading_line1",
+			"type": "text",
+			"default_value": "Four rules of",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2about_principles_heading_line2",
+			"label": "Heading — line 2",
+			"name": "principles_heading_line2",
+			"type": "text",
+			"default_value": "the road.",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2about_principles_lede",
+			"label": "Lede",
+			"name": "principles_lede",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "Not a values poster nobody reads. These are the things we'll actually say no to work over."
+		},
+		{
+			"key": "field_sbc2about_principles_items",
+			"label": "Principles",
+			"name": "principles_items",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add principle",
+			"instructions": "Numbered 01–04 automatically in the order listed here — reorder rows to renumber.",
+			"sub_fields": [
+				{
+					"key": "field_sbc2about_principle_heading",
+					"label": "Heading",
+					"name": "heading",
+					"type": "text"
+				},
+				{
+					"key": "field_sbc2about_principle_body",
+					"label": "Body",
+					"name": "body",
+					"type": "textarea",
+					"rows": 3
+				}
+			]
+		},
+		{
+			"key": "field_sbc2about_tab_numbers",
+			"label": "Numbers",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2about_numbers_eyebrow",
+			"label": "Eyebrow",
+			"name": "numbers_eyebrow",
+			"type": "text",
+			"default_value": "By the numbers",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_numbers_items",
+			"label": "Stats",
+			"name": "numbers_items",
+			"type": "repeater",
+			"layout": "table",
+			"button_label": "Add stat",
+			"instructions": "Count and suffix drive the count-up animation's data-count/data-suffix attributes (see DEV-README.md, Task #13) — count is a plain number, suffix is appended after it (e.g. \"+\", \"%\", \" days\").",
+			"sub_fields": [
+				{
+					"key": "field_sbc2about_numbers_count",
+					"label": "Count",
+					"name": "count",
+					"type": "number",
+					"wrapper": {
+						"width": "20"
+					}
+				},
+				{
+					"key": "field_sbc2about_numbers_suffix",
+					"label": "Suffix",
+					"name": "suffix",
+					"type": "text",
+					"wrapper": {
+						"width": "20"
+					}
+				},
+				{
+					"key": "field_sbc2about_numbers_label",
+					"label": "Label",
+					"name": "label",
+					"type": "text",
+					"wrapper": {
+						"width": "60"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2about_tab_collective",
+			"label": "The Collective",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2about_collective_eyebrow",
+			"label": "Eyebrow",
+			"name": "collective_eyebrow",
+			"type": "text",
+			"default_value": "The collective",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_collective_heading_line1",
+			"label": "Heading — line 1",
+			"name": "collective_heading_line1",
+			"type": "text",
+			"default_value": "A bench of people",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2about_collective_heading_line2",
+			"label": "Heading — line 2",
+			"name": "collective_heading_line2",
+			"type": "text",
+			"default_value": "who like getting unstuck.",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2about_collective_lede",
+			"label": "Lede",
+			"name": "collective_lede",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "Designers, devs, writers, strategists, and researchers who'd rather do great work together than chase it alone. Here's a few of the drivers."
+		},
+		{
+			"key": "field_sbc2about_drivers",
+			"label": "Drivers",
+			"name": "drivers",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add driver",
+			"sub_fields": [
+				{
+					"key": "field_sbc2about_driver_photo",
+					"label": "Photo",
+					"name": "photo",
+					"type": "image",
+					"return_format": "array",
+					"preview_size": "medium",
+					"instructions": "Optional. Shows a placeholder card if left blank — see DEV-README.md, Task #10 (the hand-off's <image-slot> placeholder element is dev/prototype-only and isn't rendered in production).",
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2about_driver_name",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2about_driver_role",
+					"label": "Role",
+					"name": "role",
+					"type": "text",
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2about_driver_color",
+					"label": "Accent colour",
+					"name": "driver_color",
+					"type": "select",
+					"instructions": "Sets the --driver-color custom property used by the role dot (pages/_about.scss). Distinct from the Services tag colour field — six choices, not five.",
+					"choices": {
+						"sbc-yellow": "Yellow",
+						"sbc-teal": "Teal",
+						"sbc-green-accent": "Green accent",
+						"sbc-red": "Red",
+						"sbc-blue-accent": "Blue accent",
+						"sbc-green": "Green"
+					},
+					"default_value": "sbc-teal",
+					"wrapper": {
+						"width": "25"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2about_collective_seats_intro",
+			"label": "Seats footer text",
+			"name": "collective_seats_intro",
+			"type": "text",
+			"default_value": "Want a seat on the bench?",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_collective_seats_label",
+			"label": "Seats link label",
+			"name": "collective_seats_label",
+			"type": "text",
+			"default_value": "Careers · Drive with us",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2about_collective_seats_url",
+			"label": "Seats link URL",
+			"name": "collective_seats_url",
+			"type": "text",
+			"instructions": "Defaults to /call-for-drivers/ (the seats board page) if left blank.",
+			"wrapper": {
+				"width": "25"
+			}
+		},
+		{
+			"key": "field_sbc2about_tab_how_we_work",
+			"label": "How We Work",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2about_how_eyebrow",
+			"label": "Eyebrow",
+			"name": "how_eyebrow",
+			"type": "text",
+			"default_value": "How the bus runs",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_how_heading",
+			"label": "Heading",
+			"name": "how_heading",
+			"type": "text",
+			"default_value": "Who’s on your project?",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_value_items",
+			"label": "Value list",
+			"name": "value_items",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add item",
+			"sub_fields": [
+				{
+					"key": "field_sbc2about_value_icon",
+					"label": "Icon",
+					"name": "icon",
+					"type": "select",
+					"choices": {
+						"flagship-channels": "Bar chart (one point of contact)",
+						"about-crew": "People (right crew)",
+						"about-spark": "Spark (fair to makers)"
+					},
+					"wrapper": {
+						"width": "25"
+					}
+				},
+				{
+					"key": "field_sbc2about_value_heading",
+					"label": "Heading",
+					"name": "heading",
+					"type": "text",
+					"wrapper": {
+						"width": "35"
+					}
+				},
+				{
+					"key": "field_sbc2about_value_body",
+					"label": "Body",
+					"name": "body",
+					"type": "textarea",
+					"rows": 2,
+					"wrapper": {
+						"width": "40"
+					}
+				}
+			]
+		},
+		{
+			"key": "field_sbc2about_tab_cta",
+			"label": "CTA Band",
+			"name": "",
+			"type": "tab",
+			"placement": "top"
+		},
+		{
+			"key": "field_sbc2about_cta_heading",
+			"label": "Heading",
+			"name": "cta_heading",
+			"type": "text",
+			"default_value": "Have a project in mind?"
+		},
+		{
+			"key": "field_sbc2about_cta_body",
+			"label": "Body",
+			"name": "cta_body",
+			"type": "textarea",
+			"rows": 2,
+			"default_value": "Send us the short version. We’ll help you work out the next step."
+		},
+		{
+			"key": "field_sbc2about_cta_button_label",
+			"label": "Primary button label",
+			"name": "cta_button_label",
+			"type": "text",
+			"default_value": "Start a project",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_cta_button_url",
+			"label": "Primary button URL",
+			"name": "cta_button_url",
+			"type": "text",
+			"instructions": "Defaults to the homepage contact section if left blank.",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_cta_secondary_label",
+			"label": "Secondary button label",
+			"name": "cta_secondary_label",
+			"type": "text",
+			"default_value": "See our work",
+			"wrapper": {
+				"width": "50"
+			}
+		},
+		{
+			"key": "field_sbc2about_cta_secondary_url",
+			"label": "Secondary button URL",
+			"name": "cta_secondary_url",
+			"type": "text",
+			"instructions": "Defaults to /work/ if left blank.",
+			"wrapper": {
+				"width": "50"
+			}
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "page-about.php"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "About page (page-about.php) content — hero, manifesto, four principles, by-the-numbers stat grid, the collective driver roster, the how-we-work value list, and CTA band.",
+	"show_in_rest": 0
+}
