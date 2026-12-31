@@ -75,3 +75,19 @@
 .work-empty .ico svg { width: 30px; height: 30px; }
 .work-empty h3 { font-size: 26px; margin: 0 0 var(--space-3); }
 .work-empty p { color: var(--color-text-muted); margin: 0 auto; max-width: 44ch; }
+
+.portfolio { margin-top: clamp(44px, 6vw, 80px); }
+.portfolio__jump { display: flex; gap: 10px 28px; flex-wrap: wrap; }
+.portfolio__jump a { font-weight: 650; color: var(--color-link); text-underline-offset: 4px; }
+.portfolio section { margin-top: clamp(40px, 6vw, 80px); scroll-margin-top: 120px; }
+.portfolio__grid {
+	display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+	gap: clamp(28px, 4vw, 52px) 28px; list-style: none; margin: 32px 0 0; padding: 0;
+}
+.portfolio__grid p { margin: 0; color: var(--color-text-muted); max-width: 45ch; }
+.portfolio__link { color: var(--color-text); text-decoration: none; display: block; border-radius: var(--radius-lg); }
+.portfolio__link img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.portfolio__link h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 16px 0 8px; font-size: clamp(21px, 2vw, 27px); line-height: 1.14; }
+.portfolio__link svg { width: 20px; height: 20px; flex: none; transform: rotate(-45deg); color: var(--color-link); }
+.portfolio__link:is(:hover,:focus-visible) h3 { color: var(--color-link); text-decoration: underline; text-underline-offset: .18em; }
+@media (min-width: 1080px) { #software .portfolio__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

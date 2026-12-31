@@ -4,9 +4,14 @@ $email = sbc2_field( 'contact_email', 'hello@strugglebuscreative.com', (int) get
 ?>
 <section class="section-pad audits" id="accessibility" aria-labelledby="audits-title">
 	<div class="wrap">
+		<div class="audits__intro">
+		<div>
 		<p class="eyebrow">Website accessibility &amp; ADA audits</p>
 		<h2 class="display-lg" id="audits-title">Find what’s getting in the way.</h2>
 		<p class="lede">We pair automated checks with hands-on testing using a keyboard and VoiceOver. Our own tool, a11ycat, helps us document the barriers we find and show your team how to fix them.</p>
+		</div>
+		<img loading="lazy" decoding="async" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/a11ycat-overview.webp' ) ); ?>" width="1416" height="876" alt="a11ycat’s audit overview shows test coverage, the results for each check and which findings need a second look.">
+		</div>
 		<div class="care__grid">
 			<div class="care-card">
 				<p class="eyebrow">Start small</p>

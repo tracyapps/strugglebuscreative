@@ -35,6 +35,6 @@ defined( 'ABSPATH' ) || exit;
 		?>
 		<p class="eyebrow reveal">Routes we've driven</p>
 		<h1 class="display-xl reveal" data-delay="1">The work.</h1>
-		<p class="lede page-hero__lede reveal" data-delay="2">See how design and development decisions play out for the people who use and maintain a website.</p>
+		<p class="lede page-hero__lede reveal" data-delay="2">Explore websites Tracy has built for clients and communities, along with her own software and games.</p>
 	</div>
 </section>

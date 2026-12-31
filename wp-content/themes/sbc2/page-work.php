@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 get_template_part( 'template-parts/work/hero' );
 ?>
-<div class="wrap section-pad"><?php get_template_part( 'template-parts/work/featured' ); ?></div>
+<div class="wrap section-pad"><?php get_template_part( 'template-parts/work/featured' ); get_template_part( 'template-parts/work/portfolio' ); ?></div>
 <?php
 get_template_part( 'template-parts/cta-band', null, array(
 	'heading'      => 'What could we build together?',

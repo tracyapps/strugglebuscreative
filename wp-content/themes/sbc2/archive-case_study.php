@@ -72,6 +72,7 @@ $service_terms = ( ! is_wp_error( $service_terms ) ) ? $service_terms : array();
 		<?php else : ?>
 			<?php get_template_part( 'template-parts/work/featured' ); ?>
 		<?php endif; ?>
+		<?php if ( ! is_paged() ) { get_template_part( 'template-parts/work/portfolio' ); } ?>
 	</div>
 </section>
 
